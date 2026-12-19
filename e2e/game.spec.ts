@@ -42,6 +42,9 @@ test('every step of all 30 lessons shows something to do, without errors', async
         if (document.documentElement.scrollWidth > innerWidth + 1) bad.push(`${n}:${steps[k].t} scrolls sideways`);
       }
     }
+    for (let i = 0; i < 6; i++) { rr.startStory(i); const steps = rr.LS().steps;
+      for (let k = 0; k < steps.length; k++) { rr.step(k); const card = document.querySelector('#stage .card');
+        if (!card || card.querySelectorAll('button').length === 0) bad.push(`story ${i}:${steps[k].t}`); } }
     return bad;
   });
   expect(empty).toEqual([]); expect(errors).toEqual([]);
@@ -202,5 +205,20 @@ test('Pip names each answer picture after asking (pre-readers need to know what 
   await open(page, errors, outside);
   await page.evaluate(() => { const rr = (window as any).__rr; rr.startLesson(6); rr.step(0); });
   await expect(page.locator('#stage .opt.hl').first()).toBeVisible({ timeout: 8000 });
+  expect(errors).toEqual([]);
+});
+
+test('after 5 lessons a story stop opens; reading it gives the story sticker', async ({ page }) => {
+  const errors: string[] = [], outside: string[] = [];
+  await open(page, errors, outside);
+  await expect(page.locator('.pad[data-story="0"]')).toHaveClass(/lock/);
+  await page.evaluate(() => { const rr = (window as any).__rr; for (let n = 0; n < 4; n++) rr.S().done[n] = true; rr.startLesson(4); rr.LS().k = rr.LS().steps.length - 1; rr.finish(); });
+  await page.click('#st');
+  await expect(page.locator('#stage .mode')).toHaveText(/story time/i);
+  await page.evaluate(() => { const rr = (window as any).__rr; rr.LS().k = rr.LS().steps.length - 1; rr.finishCustom(); });
+  await expect(page.locator('#reward h2')).toContainText('Pip Sat');
+  expect(await page.evaluate(() => (window as any).__rr.S().got['T:Pip Sat'])).toBe(1);
+  await page.click('#mp');
+  await expect(page.locator('.pad[data-story="0"]')).not.toHaveClass(/lock/);
   expect(errors).toEqual([]);
 });

@@ -1,20 +1,27 @@
 import { describe, it, expect } from 'vitest';
-import { planLesson, skillsFor } from '../src/logic/plan';
+import { planLesson, planStory, skillsFor, MAX_STEPS } from '../src/logic/plan';
 import { ADDP, SUBP, RHY, rimeOf, confusers, capWrong, decodableAt } from '../src/logic/phonics';
 import { parseAsk } from '../src/logic/ask';
 import { LESSONS, ORDER } from '../src/content/data';
 
 describe('lesson plan', () => {
-  it('every lesson runs the full daily routine', () => {
+  it('every lesson is short and still runs the routine: sound games, letter of the day, practice', () => {
     for (let n = 0; n < LESSONS; n++) {
       const t = planLesson(n).map(s => s.t);
+      expect(t.length, `lesson ${n}`).toBeLessThanOrEqual(MAX_STEPS);
       expect(t[0], `lesson ${n}`).toMatch(/^rhyme/);
       expect(t, `lesson ${n}`).toContain('meet');
       expect(t.filter(x => x === 'trace').length, `lesson ${n}`).toBe(ORDER[n]!.length === 1 ? 2 : 1);
-      if (ORDER[n]!.length === 1) expect(t, `lesson ${n}`).toContain('caseMatch');
-      if (n % 5 === 4) expect(t, `lesson ${n}`).toContain('storyQ');
+      expect(t, `lesson ${n}`).not.toContain('page');
       expect(skillsFor(n).length).toBeGreaterThan(10);
     }
+  });
+  it('every sound game and every letter question comes back across the lessons', () => {
+    const all = new Set(Array.from({ length: LESSONS }, (_, n) => planLesson(n).map(s => s.t)).flat());
+    for (const t of ['rhymeYN', 'rhymePick', 'onset', 'syllBlend', 'blend', 'iso', 'syllCount', 'segment', 'addS', 'delS', 'subS', 'caseMatch', 'letterQuiz', 'letterName', 'capFix', 'read', 'spell', 'write']) expect(all, t).toContain(t);
+  });
+  it('each region ends with its own story stop', () => {
+    for (let i = 0; i < 6; i++) { const s = planStory(i).map(x => x.t); expect(s[0]).toBe('cover'); expect(s.at(-1)).toBe('storyQ'); }
   });
   it('turning capitals off in settings skips only the capital tracing', () => {
     expect(planLesson(0, { caps: false }).filter(s => s.t === 'trace')).toHaveLength(1);

@@ -8,7 +8,7 @@ import { glyph, layoutText } from '../src/content/glyphs';
 
 /* Emoji added in Unicode 14+ (2021) show as empty boxes on older iPads. */
 const NEW_EMOJI = /[\u{1FA70}-\u{1FAFF}\u{1FAE0}-\u{1FAFF}\u{1F6DD}-\u{1F6DF}\u{1F7F0}]/u;
-const OK_2020 = new Set(['🪵', '🪨', '🪰', '🪁', '🪀', '🪐', '🛖', '🪶', '🪑', '🪙']);
+const OK_2020 = new Set(['🪵', '🪨', '🪰', '🪁', '🪀', '🪐', '🛖', '🪶', '🪑', '🪙', '🪲']);
 const tooNew = (e: string) => [...e].some(ch => NEW_EMOJI.test(ch) && !OK_2020.has(ch));
 
 describe('content', () => {

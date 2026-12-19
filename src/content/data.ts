@@ -9,10 +9,10 @@ export const VOW: ReadonlySet<string> = new Set(["a","e","i","o","u","A","E","I"
 export const ORDER: readonly string[] = ["s","a","t","p","i","n","m","d","g","o","c","k","e","u","r","h","b","f","l","j","v","w","x","y","z","q","sh","ch","th","ck"];
 export const LESSONS = ORDER.length;
 /* keyword, picture, mouth tip */
-export const KEYW: Record<string, readonly [string, string, string]> ={s:["sun","☀️","Smile and let the air hiss like a snake: sss."],a:["apple","🍎","Open wide like at the doctor: aah."],t:["tiger","🐯","Tap your tongue behind your top teeth: t, t, t."],
+export const KEYW: Record<string, readonly [string, string, string]> ={s:["sun","☀️","Smile and let the air hiss like a snake: sss."],a:["apple","🍎","Smile a little and open your mouth: a, a, like the start of apple."],t:["tiger","🐯","Tap your tongue behind your top teeth: t, t, t."],
  p:["pig","🐷","Pop your lips! Hold your hand in front and feel the puff."],i:["igloo","🧊","A little smile, a little sound: ih, ih."],n:["nut","🥜","Tongue up, hum through your nose: nnn."],
  m:["moon","🌙","Lips together and hum, like yummy food: mmm."],d:["dog","🐶","Tongue taps the top, and your voice turns on: d, d."],g:["goat","🐐","A sound from the back of your throat: g, g."],
- o:["octopus","🐙","Make your mouth a big round O."],c:["cat","🐱","A quiet sound from the back: k, k. No voice!"],k:["kite","🪁","Kicking k says the same sound as c: k, k."],
+ o:["octopus","🐙","Drop your jaw, like when the doctor checks your throat: o, o, like the start of octopus."],c:["cat","🐱","A quiet sound from the back: k, k. No voice!"],k:["kite","🪁","Kicking k says the same sound as c: k, k."],
  e:["egg","🥚","Eh! Like when you can't hear somebody."],u:["umbrella","☂️","Uh, like you're thinking. Uh, uh."],r:["rabbit","🐰","Growl like a little puppy: rrr."],
  h:["hat","🎩","Breathe on a cold window: h, h."],b:["bear","🐻","Lips pop, with your voice on: b, b."],f:["fish","🐟","Top teeth on your bottom lip and blow: fff."],
  l:["lion","🦁","Tongue up behind your teeth and sing: lll."],j:["jet","✈️","Jumpy j: j, j, j."],v:["van","🚐","Like f, but your voice buzzes: vvv."],
@@ -37,7 +37,7 @@ man|👨|m a n
 crab|🦀|k r a b
 ant|🐜|a n t
 sun|☀️|s u n
-bug|🐛|b u g
+bug|🪲|b u g
 mug|☕|m u g
 bus|🚌|b u s
 cup|🥤|k u p
@@ -146,12 +146,12 @@ zebra|🦓||ze-bra
 pancake|🥞||pan-cake`;
 /* Reading words: decodable once their letters are taught */
 export const DEC_SRC = "at sat pat tap sap pit sit tip sip pip tin pin nap pan tan ant man mat map mad dad sad dip dig pig gap got dog pot top mop not dot cot cat can cap kid kit net pet ten men pen peg bed up cup cut nut mug bug tug sun run rat rag red rip rod hat hot hit hen hug hum bat bib bus bun bag big fan fit fig fog fun fin log lip lid leg lap jam jet jog jug van vet web wet wig win fox box six ox yes yum yak zip zap quit quiz ship shop fish dish shed chip chop chin rich much thin math bath path moth duck sock rock back kick neck pick lock deck";
-export const DEC_PIC: Record<string, string> ={cat:"🐱",cap:"🧢",map:"🗺️",pig:"🐷",dog:"🐶",pot:"🍲",mop:"🧹",pan:"🍳",man:"👨",ant:"🐜",pin:"📌",tin:"🥫",sad:"😢",dig:"⛏️",net:"🥅",ten:"🔟",bed:"🛏️",cup:"🥤",nut:"🥜",mug:"☕",bug:"🐛",sun:"☀️",rat:"🐀",hat:"🎩",hot:"🥵",hen:"🐔",bat:"🦇",bus:"🚌",bag:"👜",fox:"🦊",box:"📦",six:"6️⃣",log:"🪵",lip:"👄",leg:"🦵",jet:"✈️",van:"🚐",web:"🕸️",zip:"🤐",ship:"🚢",fish:"🐟",chip:"🍟",bath:"🛁",duck:"🦆",sock:"🧦",rock:"🪨",lock:"🔒",pen:"🖊️",ox:"🐂",dad:"👨‍👧",kid:"🧒",red:"🔴",run:"🏃",win:"🏆",fog:"🌫️",shop:"🏪",yum:"😋"};
+export const DEC_PIC: Record<string, string> ={cat:"🐱",cap:"🧢",map:"🗺️",pig:"🐷",dog:"🐶",pot:"🍲",mop:"🧹",pan:"🍳",man:"👨",ant:"🐜",pin:"📌",tin:"🥫",sad:"😢",dig:"⛏️",net:"🥅",ten:"🔟",bed:"🛏️",cup:"🥤",nut:"🥜",mug:"☕",bug:"🪲",sun:"☀️",rat:"🐀",hat:"🎩",hot:"🥵",hen:"🐔",bat:"🦇",bus:"🚌",bag:"👜",fox:"🦊",box:"📦",six:"6️⃣",log:"🪵",lip:"👄",leg:"🦵",jet:"✈️",van:"🚐",web:"🕸️",zip:"🤐",ship:"🚢",fish:"🐟",chip:"🍟",bath:"🛁",duck:"🦆",sock:"🧦",rock:"🪨",lock:"🔒",pen:"🖊️",ox:"🐂",dad:"👨‍👧",kid:"🧒",red:"🔴",run:"🏃",win:"🏆",fog:"🌫️",shop:"🏪",yum:"😋"};
 export const HEART: ReadonlySet<string> = new Set(["the","is","to","a","said","was","of","I"]);
 export interface Story { t: string; e: string; pages: [string, string][]; q: [string, string, string[]] }
 /* One per pond; decodable from that pond's letters plus ❤️ heart words (checked by tests/content.test.ts). */
 export const STORIES: Story[] = [
- {t:"Pip Sat",e:"🐸",pages:[["Pip sat.","🐸🌿"],["Tap, tap, tap!","🐸👏"],["Pip sat at a pit.","🐸🕳️"],["Sit, Pip, sit!","🐸😄"]],q:["What did Pip do?","🪑",["🚗","🍕"]]},
+ {t:"Pip Sat",e:"🐸",pages:[["Pip sat.","🐸🌿"],["Tap, tap, tap!","🐸👏"],["Pip sat at a pit.","🐸🕳️"],["Sit, Pip, sit!","🐸😄"]],q:["Where did Pip sit?","🕳️",["🚗","🌳"]]},
  {t:"Pip and Dad",e:"🍲",pages:[["Pip and Dad sat.","🐸🐸"],["Dad got a pot.","🐸🍲"],["Pip got a mop.","🐸🧹"],["Mop, mop, mop! Pip did it!","🐸✨"]],q:["What did Dad get?","🍲",["🧹","🐶"]]},
  {t:"The Red Cap",e:"🧢",pages:[["Pip got a red cap.","🐸🧢"],["The cap is on top.","🧢🔝"],["Up, up, up! The cap is up!","🧢💨☁️"],["Pip ran and got it.","🐸🏃🧢"]],q:["What color is the cap?","🔴",["🔵","🟢"]]},
  {t:"Bug in a Hut",e:"🐛",pages:[["A big bug sat in a hut.","🐛🛖"],["The bug had a hat.","🐛🎩"],["The bug did a jig!","🐛💃🎶"],["The bug fell in the mud. Ha!","🐛🟤😂"]],q:["What did the bug have?","🎩",["👟","🍎"]]},
