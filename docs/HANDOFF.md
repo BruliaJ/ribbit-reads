@@ -81,7 +81,16 @@ Android build).
   including backups; older saves are rewritten clean at start (old names and keys gone); word stickers only after a
   correct answer; game coins limited to 3 games a day.
 
+- Dec 19, 2026 UX review (Julia: focus on UX, UI, legibility, fun, short lessons, quick rewards): lessons cut from
+  13–19 steps to 7–9; stories moved to their own map stop; the map shows only the regions reached plus the next one;
+  reward screen puts "Next lesson" first and celebrations last 2–3 s and never block; small text raised to 15 px;
+  🪲 for "bug" (🐛 was also the caterpillar); short a / o mouth tips corrected; speech fixes (app voice recovers
+  after a hiccup; Claude voice isn't cut off).
+
 ## Open items
+- **Recorded sounds (decision for Julia):** device voices say single sounds approximately, and short a (/a/ in
+  apple) and short o (/o/ in octopus) can come out alike ("ah"). Best long-term: ship ~44 recorded sound clips
+  (a person or a licensed voice, recorded once) and use the device voice only for words and sentences.
 - Julia and kids play-test: lesson length (13–18 steps; pausing helps), whether device voices say single sounds
   well enough on her iPad; consider recorded sound clips later (like Panda Hanzi's open item).
 - Store prep in docs/app.md (appId, strict parental gate, privacy policy, real-device tests).

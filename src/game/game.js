@@ -4,7 +4,7 @@ import { WORLDS_PLAY, WORLD_BY_ID } from '../content/worlds';
 import { glyph, layoutText } from '../content/glyphs';
 import { FROGS, HATS, PENS, PARTIES, CATS, GIFT_ORDER } from '../content/shop';
 import { sn, ONE, MULTI, pics, rimeOf, onsetOf, rimeText, RHY, chunks, chunkSnd, DEC, letterSet, decodableAt, ADDP, SUBP, ABC, confusers, capWrong } from '../logic/phonics';
-import { planLesson, skillsFor } from '../logic/plan';
+import { planLesson, planStory, skillsFor } from '../logic/plan';
 import { tolerance, lookPoints, advance, resumeAt, strokeDone, farOff, dist } from '../logic/trace';
 import { parseAsk, cleanWord, capName } from '../logic/ask';
 import { fresh, parseSave, mergeSaves } from '../logic/state';
@@ -130,19 +130,26 @@ const COIN=`<svg class="coin" viewBox="0 0 24 24" aria-hidden="true"><circle cx=
 
 /* ===================== MAP ===================== */
 const lname=i=>{const L=ORDER[i];return L.length>1?`“${L}”`:`${L.toUpperCase()}${L}`};
+const storyWaiting=()=>STORIES.findIndex((st,i)=>!S.got["T:"+st.t]&&[0,1,2,3,4].every(k=>S.done[i*5+k]));
 function renderMap(){const n=nextLesson(),open=openUpTo(),L=ORDER[n],allDone=doneCount()>=LESSONS;
   $("#heroDuo").innerHTML=frogSVG(undefined,undefined,"bob")+buddySVG();
   $("#heroHi").textContent="Hop along with Pip: hear sounds, read words, write letters big and little.";
   renderVoiceNote();
   $("#playCard").innerHTML=`<div class="mode">${allDone?"Every lesson done!":`Lesson ${n+1} of ${LESSONS} · ${esc(W().regions[n/5|0].n)}`}</div>
    <div class="today"><div class="lotd" aria-label="Letter of the day">${L.length>1?L:L.toUpperCase()+L}</div><div style="text-align:left;display:grid;gap:4px"><b style="font-family:var(--f-display);font-size:22px">${allDone?"Play any lesson again":"Today's letter"}</b><span class="hint">${allDone?"Or make your own lesson in My Words.":`${esc(KEYW[L][1])} ${esc(KEYW[L][0])}: rhymes, sounds, reading and writing.`}</span></div></div>
-   ${PAUSED&&!PAUSED.custom?`<button class="btn big" id="resumeBtn">▶ Keep going</button><span class="hint">Lesson ${PAUSED.n+1}, step ${PAUSED.k+1} of ${PAUSED.steps.length}</span>`:`<button class="btn big" id="playBtn">▶ Play!</button>`}`;
+   ${PAUSED&&!PAUSED.custom?`<button class="btn big" id="resumeBtn">▶ Keep going</button><span class="hint">Lesson ${PAUSED.n+1}, step ${PAUSED.k+1} of ${PAUSED.steps.length}</span>`:`<button class="btn big" id="playBtn">▶ Play!</button>`}
+   ${storyWaiting()>=0?`<button class="btn berry" id="storyBtn">📖 A new story is waiting!</button>`:""}`;
+  if($("#storyBtn"))$("#storyBtn").onclick=()=>startStory(storyWaiting());
   if($("#resumeBtn"))$("#resumeBtn").onclick=resumeLesson;else $("#playBtn").onclick=()=>startLesson(n);
-  $("#ponds").innerHTML=W().regions.map((p,pi)=>{const pads=[0,1,2,3,4].map(k=>{const i=pi*5+k;const st=S.stars[i]||0;const lock=i>open;
-      return `<button class="pad ${lock?"lock":""} ${i===n&&!lock&&!S.done[i]?"next":""}" data-i="${i}" aria-label="Lesson ${i+1}, letter ${ORDER[i]}${lock?", locked":""}${st?`, ${st} stars`:""}">${lock?"🔒":esc(ORDER[i])}${k===4?`<span class="pbk" aria-hidden="true">📖</span>`:""}${st?`<span class="st" aria-hidden="true">${"⭐".repeat(st)}</span>`:""}</button>`}).join("");
-    const got=[0,1,2,3,4].filter(k=>S.done[pi*5+k]).length;
-    return `<div class="pond"><h3><span aria-hidden="true">${p.e}</span>${esc(p.n)}<small>${got}/5</small></h3><div class="pads">${pads}</div></div>`}).join("");
-  $("#ponds").querySelectorAll(".pad").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i>openUpTo()){sfx.bad();toast("Finish the one before it first!");return}startLesson(i)});
+  /* only the regions reached so far, plus the next one; the rest wait behind one friendly card */
+  const reach=Math.min(5,Math.floor(open/5)+1);
+  $("#ponds").innerHTML=W().regions.slice(0,reach+1).map((p,pi)=>{const pads=[0,1,2,3,4].map(k=>{const i=pi*5+k;const st=S.stars[i]||0;const lock=i>open;
+      return `<button class="pad ${lock?"lock":""} ${i===n&&!lock&&!S.done[i]?"next":""}" data-i="${i}" aria-label="Lesson ${i+1}, letter ${ORDER[i]}${lock?", locked":""}${st?`, ${st} stars`:""}">${lock?"🔒":esc(ORDER[i])}${st?`<span class="st" aria-hidden="true">${"⭐".repeat(st)}</span>`:""}</button>`}).join("");
+    const got=[0,1,2,3,4].filter(k=>S.done[pi*5+k]).length;const st=STORIES[pi],read=S.got["T:"+st.t],open5=got===5;
+    const story=`<button class="pad story ${open5?"":"lock"} ${open5&&!read?"next":""}" data-story="${pi}" aria-label="Story: ${esc(st.t)}${open5?"":", opens after these 5 lessons"}${read?", read":""}">${open5?"📖":"🔒"}${read?`<span class="st" aria-hidden="true">⭐</span>`:""}</button>`;
+    return `<div class="pond"><h3><span aria-hidden="true">${p.e}</span>${esc(p.n)}<small>${got}/5</small></h3><div class="pads">${pads}${story}</div></div>`}).join("")+(reach<5?`<div class="pond ahead"><h3><span aria-hidden="true">🔭</span>${5-reach} more adventures ahead!<small>${esc(W().regions.slice(reach+1).map(r=>r.e).join(" "))}</small></h3></div>`:"");
+  $("#ponds").querySelectorAll(".pad[data-story]").forEach(b=>b.onclick=()=>{const i=+b.dataset.story;if(b.classList.contains("lock")){sfx.bad();toast("Finish these 5 lessons to open the story!");return}startStory(i)});
+  $("#ponds").querySelectorAll(".pad[data-i]").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i>openUpTo()){sfx.bad();toast("Finish the one before it first!");return}startLesson(i)});
   renderPalPicker($("#mapPals"))}
 function renderPalPicker(host){const w=Wd();
   host.innerHTML=`<div class="tabs" role="group" aria-label="Pal worlds">${WORLDS.map(x=>`<button class="tab" data-w="${x.id}" aria-pressed="${x.id===w.id}">${x.ic} ${esc(x.name)}</button>`).join("")}</div>
@@ -156,9 +163,10 @@ let LS=null,pad=null;
 function killPad(){if(pad){pad.kill();pad=null}stopSay()}
 function startLesson(n,custom){killPad();PAUSED=null;LS=custom||{n,steps:planLesson(n,{caps:S.set.caps!==false}),used:new Set()};LS.k=0;LS.miss=0;LS.oops=0;LS.used=LS.used||new Set();
   show("lesson");runStep()}
+function startStory(i){startLesson(i*5+4,{custom:true,story:i,n:i*5+4,steps:planStory(i),used:new Set()})}
 function pauseLesson(){if(LS&&LS.k<LS.steps.length&&!LS.finished){PAUSED=LS}killPad()}
 function resumeLesson(){if(!PAUSED)return;LS=PAUSED;PAUSED=null;show("lesson");runStep()}
-function leaveLesson(){const custom=LS&&LS.custom;if(custom){LS.finished=true}show(custom?(LS.abc?"abc":"words"):"map")}
+function leaveLesson(){const custom=LS&&LS.custom;if(custom)LS.finished=true;show(!custom||LS.story!==undefined?"map":LS.abc?"abc":"words")}
 function progress(){const T=LS.steps.length,f=LS.k/T;const tr=$("#trail");
   tr.innerHTML=`<div class="water"></div>${LS.steps.map((_,i)=>`<i class="lp ${i<LS.k?"done":""}" style="left:calc(28px + (100% - 76px) * ${i/(T-1||1)})"></i>`).join("")}<div class="walker" style="left:calc(7px + (100% - 76px) * ${f})">${frogSVG()}</div><div class="goal" aria-hidden="true">🏁</div>`}
 function next(){if(current!=="lesson")return;LS.k++;if(LS.k>=LS.steps.length){LS.finished=true;return LS.custom?finishCustom():finish()}sfx.hop();runStep()}
@@ -337,13 +345,13 @@ STEPS.spell=(card,s)=>{const n=LS.n;const d=LS.lastRead&&LS.lastRead.ch.length<=
   setTimeout(ask,300)};
 
 /* ----- 9. writing (trace pad) ----- */
-STEPS.trace=(card,s)=>traceStep(card,s.text,s.label);
+STEPS.trace=(card,s)=>traceStep(card,s.text,s.label,undefined,s.quick);
 STEPS.write=(card,s)=>{const d=LS.lastSpell||pickDec(LS.n);traceStep(card,d.w,"Write the word",d)};
 /* Split a word so each part fits the pad with letters at least ~44px per line-gap (long words and names). */
 function traceParts(text,width){const maxW=Math.max(2.2,(width-40)/44-.4);const out=[];
   for(const w of text.split(" ").filter(Boolean)){let cur="";for(const ch of w){const t=cur+ch;if(cur&&layoutText(t).w>maxW){out.push(cur);cur=ch}else cur=t}if(cur)out.push(cur)}
   return out.length?out:[text]}
-function traceStep(card,text,label,word){
+function traceStep(card,text,label,word,quick){
   card.innerHTML=`<div class="mode">${esc(label)}</div>${bubble(word?`Write <b>${esc(text)}</b>${word.e?" "+word.e:""}. Watch Pip first, then trace it.`:`Watch Pip write <b>${esc(text)}</b>. Then it's your turn!`)}
    <div class="mode" id="partOf" hidden></div><div class="padwrap" id="pw"></div><div class="feedback" aria-live="polite">Watch…</div>
    <div class="row ctr"><button class="btn alt sm" id="watch">👀 Watch again</button><button class="btn alt sm" id="redo">🧽 Start over</button><button class="btn alt sm" id="skip">Skip ⏭</button></div>`;
@@ -351,6 +359,7 @@ function traceStep(card,text,label,word){
   const go=(mode)=>{phase=mode;if(pad)pad.kill();const po=card.querySelector("#partOf");po.hidden=parts.length<2;po.textContent=`Part ${part+1} of ${parts.length}: ${parts[part]}`;
     pad=new TracePad(card.querySelector("#pw"),parts[part],mode,done);pad.setFb(fb)};
   function done(oops){LS.oops+=oops;
+    if(phase==="trace"&&quick){phase="solo"}
     if(phase==="trace"){sfx.good();fb.textContent="Now on your own! Start at the green dot.";fb.className="feedback good";say("Now write it on your own.");setTimeout(()=>card.isConnected&&go("solo"),900)}
     else if(phase==="solo"){sfx.good();
       if(part<parts.length-1){part++;fb.textContent="Next part!";fb.className="feedback good";setTimeout(()=>card.isConnected&&go("demo"),700);return}
@@ -443,34 +452,36 @@ function giftHTML(g){if(!g)return `<p class="hint">Every 3rd lesson hides a surp
   return `<div class="gift"><div class="prev">${prev}</div><div>Surprise gift! Pip found <b>${esc(it.n)}</b>. Try it on in the Closet.</div></div>`}
 function finish(){killPad();const n=LS.n;const pen=LS.miss+Math.min(2,Math.floor(LS.oops/2));const stars=pen<=1?3:pen<=4?2:1;
   S.done[n]=true;S.stars[n]=Math.max(S.stars[n]||0,stars);const coins=10+stars*5;S.coins+=coins;const newPals=grantPals();const gift=grantGift();save();renderHUD();
+  const region=n/5|0,story=STORIES[region],storyReady=n%5===4&&story&&!S.got["T:"+story.t]&&[0,1,2,3,4].every(k=>S.done[region*5+k]);
   const nextOpen=n+1<LESSONS;show("reward");
-  $("#reward").innerHTML=`<div class="card reward"><h2>${pick(["Lesson done!","You hopped the whole pond!","Ribbit! You did it!"])}</h2>
-   <div class="bigstars" aria-label="${stars} stars">${[1,2,3].map(s=>STAR(s<=stars)).join("")}</div><div class="coinsup">+${coins} coins</div>
-   <p class="hint">${stars===3?"You listened so carefully.":stars===2?"You kept trying and got there!":"You stuck with it all the way to the end."}</p>
+  /* quick and happy: the way on comes first; pals and gifts sit below; the party plays over the top and never blocks */
+  $("#reward").innerHTML=`<div class="card reward"><h2>${pick(["Lesson done!","Ribbit! You did it!","Hop hop hooray!"])}</h2>
+   <div class="bigstars" aria-label="${stars} stars">${[1,2,3].map(s=>STAR(s<=stars)).join("")}</div>
+   <div class="row ctr">${storyReady?`<button class="btn big sun" id="st">📖 Story time!</button>`:nextOpen?`<button class="btn big" id="nx">Next lesson →</button>`:""}<button class="btn alt" id="mp">🗺️ Map</button></div>
+   <div class="coinsup">+${coins} coins</div>
    <div class="stage-duo dance">${frogSVG()}${buddySVG()}</div>
-   <div class="row ctr">${nextOpen?`<button class="btn big" id="nx">Next lesson →</button>`:""}<button class="btn sun" id="gm">🎮 Play a game</button><button class="btn alt" id="mp">🗺️ Map</button></div>
    ${newPals.length?`<b style="font-family:var(--f-display);font-size:20px">New pals joined you!</b><div class="newpals">${newPals.map(p=>`<div class="ptile">${palSVG(p)}<span>${esc(p.n)}</span></div>`).join("")}</div>`:""}
    ${giftHTML(gift)}</div>`;
-  sfx.win();celebrate();say(pick(["You did it!","Ribbit! Lesson done!","Hop hop hooray!"]));
-  if(nextOpen)$("#nx").onclick=()=>startLesson(n+1);$("#gm").onclick=()=>show("games");$("#mp").onclick=()=>show("map")}
+  sfx.win();celebrate();say(stars===3?"You listened so carefully!":stars===2?"You kept trying and got there!":"You stuck with it to the end!");
+  if(storyReady)$("#st").onclick=()=>startStory(region);else if(nextOpen)$("#nx").onclick=()=>startLesson(n+1);$("#mp").onclick=()=>show("map")}
 
 /* ===================== CELEBRATIONS ===================== */
 function confetti(count=140){if(REDUCED)return;const c=$("#fx"),x=c.getContext("2d");const dpr=Math.min(2,devicePixelRatio||1);c.width=innerWidth*dpr;c.height=innerHeight*dpr;x.setTransform(dpr,0,0,dpr,0,0);
   const P=Array.from({length:count},()=>({x:innerWidth/2+(Math.random()-.5)*120,y:innerHeight*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,r:Math.random()*6+4,c:pick(["#FF4D8D","#FFD93D","#3EA6FF","#4CD964","#8E5BFF","#FF9E2C"]),a:Math.random()*6,leaf:Math.random()<.3}));
   const t0=performance.now();(function f(now){x.clearRect(0,0,innerWidth,innerHeight);P.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.vx*=.99;p.a+=.15;x.save();x.translate(p.x,p.y);x.rotate(p.a);
     if(p.leaf){x.fillStyle="#3FA24A";x.beginPath();x.ellipse(0,0,p.r,p.r*.6,0,0,7);x.fill()}else{x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2)}x.restore()});
-    if(now-t0<3000)requestAnimationFrame(f);else x.clearRect(0,0,innerWidth,innerHeight)})(t0)}
+    if(now-t0<2200)requestAnimationFrame(f);else x.clearRect(0,0,innerWidth,innerHeight)})(t0)}
 function fireworks(){if(REDUCED)return;const c=$("#fx"),x=c.getContext("2d");const dpr=Math.min(2,devicePixelRatio||1);c.width=innerWidth*dpr;c.height=innerHeight*dpr;x.setTransform(dpr,0,0,dpr,0,0);
   let P=[];const burst=()=>{const cx=innerWidth*(.2+Math.random()*.6),cy=innerHeight*(.15+Math.random()*.35),col=pick(["#FF4D8D","#FFD93D","#3EA6FF","#4CD964","#B48CFF"]);for(let i=0;i<46;i++){const a=i/46*6.28,v=2+Math.random()*4;P.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:col})}tone(200+Math.random()*200,.25,"triangle",.06)};
-  let k=0;const iv=setInterval(()=>{burst();if(++k>=6)clearInterval(iv)},420);const t0=performance.now();
+  let k=0;const iv=setInterval(()=>{burst();if(++k>=4)clearInterval(iv)},360);const t0=performance.now();
   (function f(now){x.fillStyle="rgba(0,0,0,0)";x.clearRect(0,0,innerWidth,innerHeight);P.forEach(p=>{p.vy+=.05;p.x+=p.vx;p.y+=p.vy;p.l-=.012;x.globalAlpha=Math.max(0,p.l);x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,3,0,7);x.fill()});x.globalAlpha=1;P=P.filter(p=>p.l>0);
-    if(now-t0<4200)requestAnimationFrame(f);else x.clearRect(0,0,innerWidth,innerHeight)})(t0)}
-function bubbleStorm(){if(REDUCED)return;for(let i=0;i<26;i++){const b=document.createElement("div");b.className="bubp bub";const s=24+Math.random()*60;b.style.cssText=`left:${Math.random()*96}vw;width:${s}px;height:${s}px;animation-delay:${Math.random()*1.4}s`;document.body.appendChild(b);setTimeout(()=>b.remove(),5200)}[700,900,1100].forEach((f,i)=>tone(f,.1,"sine",.06,i*.2))}
+    if(now-t0<2800)requestAnimationFrame(f);else x.clearRect(0,0,innerWidth,innerHeight)})(t0)}
+function bubbleStorm(){if(REDUCED)return;for(let i=0;i<26;i++){const b=document.createElement("div");b.className="bubp bub";const s=24+Math.random()*60;b.style.cssText=`left:${Math.random()*96}vw;width:${s}px;height:${s}px;animation-delay:${Math.random()*.8}s`;document.body.appendChild(b);setTimeout(()=>b.remove(),3600)}[700,900,1100].forEach((f,i)=>tone(f,.1,"sine",.06,i*.2))}
 function chorus(){const d=document.createElement("div");d.className="chorus";const cols=Object.keys(FROGS);d.innerHTML=[0,1,2,3,4].map(i=>`<span class="dance" style="animation-delay:${i*.1}s">${frogSVG(FROGS[cols[(i*3)%cols.length]],i===2?S.eq.hat:"none")}</span>`).join("");document.body.appendChild(d);
   [523,587,659,784,659,784,1046].forEach((f,i)=>tone(f,.22,"triangle",.08,i*.22));
-  if(!REDUCED)for(let i=0;i<10;i++)setTimeout(()=>{const n=document.createElement("div");n.className="note";n.textContent=pick(["🎵","🎶","♪"]);n.style.left=(10+Math.random()*80)+"vw";n.style.bottom="80px";document.body.appendChild(n);setTimeout(()=>n.remove(),2300)},i*220);
-  setTimeout(()=>d.remove(),3600)}
-function parade(){if(REDUCED)return;const w=Wd();const list=ROSTER[w.id].slice(0,unl(w));const cast=[frogSVG(),...shuffle(list).slice(0,5).map(p=>palSVG(p))];cast.forEach((h,i)=>{const d=document.createElement("div");d.className="paradep";d.style.animationDelay=(i*.55)+"s";d.innerHTML=`<span class="dance">${h}</span>`;document.body.appendChild(d);setTimeout(()=>d.remove(),5200+i*600)})}
+  if(!REDUCED)for(let i=0;i<7;i++)setTimeout(()=>{const n=document.createElement("div");n.className="note";n.textContent=pick(["🎵","🎶","♪"]);n.style.left=(10+Math.random()*80)+"vw";n.style.bottom="80px";document.body.appendChild(n);setTimeout(()=>n.remove(),2300)},i*220);
+  setTimeout(()=>d.remove(),2600)}
+function parade(){if(REDUCED)return;const w=Wd();const list=ROSTER[w.id].slice(0,unl(w));const cast=[frogSVG(),...shuffle(list).slice(0,5).map(p=>palSVG(p))];cast.forEach((h,i)=>{const d=document.createElement("div");d.className="paradep";d.style.animationDelay=(i*.3)+"s";d.innerHTML=`<span class="dance">${h}</span>`;document.body.appendChild(d);setTimeout(()=>d.remove(),3400+i*300)})}
 function celebrate(kind=S.eq.party){if(S.set.calm){confetti(40);return}({confetti:()=>confetti(),bubbles:()=>{bubbleStorm();confetti(50)},fireworks:fireworks,chorus:()=>{chorus();confetti(50)},parade:()=>{parade();confetti(50)}}[kind]||confetti)()}
 
 /* ===================== MINI-GAMES ===================== */
@@ -629,7 +640,11 @@ STEPS.cread=(card,s)=>{const w=s.w;const lw=w.toLowerCase();const fakes=new Set(
   const items=shuffle([w,...[...fakes].slice(0,2)]).map(x=>({w:x}));
   choice(card,{mode:"Find it",text:`Which one is spelled <b>right</b>? Look at every letter.`,items,nameThem:false,isRight:b=>b.w===w,optHTML:b=>`<span style="font-size:${w.length>8?26:36}px">${esc(b.w)}</span>`,
     prompt:()=>sayThen(`Which one says ${w}?`),after:async()=>{await sayThen(`Yes! That's ${w}.`)}})};
-function finishCustom(){killPad();if(LS.abc){const l=LS.letter;S.coins+=5;save();renderHUD();show("reward");
+function finishCustom(){killPad();if(LS.story!==undefined){const st=STORIES[LS.story];S.got["T:"+st.t]=1;S.coins+=10;save();renderHUD();show("reward");
+    const nx=LS.story*5+5<LESSONS;
+    $("#reward").innerHTML=`<div class="card reward"><h2>You read “${esc(st.t)}”!</h2><div class="row ctr">${nx?`<button class="btn big" id="nx">Next lesson →</button>`:""}<button class="btn alt" id="mp">🗺️ Map</button></div><div class="coinsup">+10 coins · 📖 story sticker</div><div class="stage-duo dance">${frogSVG()}${buddySVG()}</div></div>`;
+    sfx.win();celebrate();say("You read the whole story!");if(nx)$("#nx").onclick=()=>startLesson(LS.story*5+5);$("#mp").onclick=()=>show("map");return}
+  if(LS.abc){const l=LS.letter;S.coins+=5;save();renderHUD();show("reward");
   $("#reward").innerHTML=`<div class="card reward"><h2>You wrote ${l.toUpperCase()} and ${l}!</h2><div class="big-letter">${l.toUpperCase()}<span>${l}</span></div><div class="coinsup">+5 coins</div><div class="stage-duo dance">${frogSVG()}${buddySVG()}</div><div class="row ctr"><button class="btn big" id="ag">🔤 Another letter</button><button class="btn alt" id="mp">🗺️ Pond</button></div></div>`;
   sfx.win();celebrate();say(`You wrote big ${lname2(l)} and little ${lname2(l)}!`);$("#ag").onclick=()=>show("abc");$("#mp").onclick=()=>show("map");return}
   const w=LS.word;S.coins+=10;if(!LS.isName)S.got["M:"+w]=1;save();renderHUD();show("reward");
@@ -673,7 +688,7 @@ function renderGrown(){const host=$("#grownBody");if(!gateOK){gateN=200+Math.flo
     <p class="hint">Use “Open lessons up to” if your child already knows some letters. Nothing that was earned is ever taken away.</p></div></div>
    <div class="card prose" style="justify-items:stretch"><h2>How Ribbit Reads teaches</h2>
     <p>Every lesson follows the same short daily routine used by the Heggerty phonemic awareness curriculum, done out loud with pictures so no reading is needed: rhyming, blending, finding a sound, breaking words apart, then adding, taking away and swapping sounds. Each skill gets a little harder over 30 lessons.</p>
-    <p>Then comes phonics: a letter of the day (in the common s, a, t, p, i, n order), its sound and a mouth tip, tracing the little and capital letter, and reading and spelling words made only from letters already taught. Every fifth lesson ends with a short story your child can decode, with ❤️ heart words underlined.</p>
+    <p>Then comes phonics: a letter of the day (in the common s, a, t, p, i, n order), its sound and a mouth tip, tracing the little and capital letter, and reading and spelling words made only from letters already taught. After every 5 lessons a 📖 story stop opens on the map: a short story your child can decode, with ❤️ heart words underlined. Lessons are kept short (7–9 steps, about 5 minutes); sound games and practice rotate so every skill keeps coming back.</p>
     <h3>When sounds are out loud</h3><p>The device voice says single sounds as close as it can (mmm, sss, buh). For the best sounds, say them with your child: short and crisp for b, d, t; stretched for m, s, f.</p>
     <h3>Names, voices and privacy</h3><p>Your child can type any word or name to learn to spell it. Names are never saved. On the website and in the apps there is no microphone; only the version inside Claude lets children ask Pip out loud (Claude turns speech into text, and the game only receives the words). Pip speaks with this device's own voice. Progress stays on this device and nothing is sent anywhere.</p>
     <p class="hint">Ribbit Reads is an independent game. It is not made by or affiliated with Heggerty.</p></div>
@@ -715,7 +730,7 @@ export async function boot(){
   show(start&&!["lesson","reward","game"].includes(start)?start:"map",{push:false});
   try{history.replaceState(null,"","#"+ROUTE[current])}catch(e){}
   setTimeout(renderVoiceNote,2800);
-  if(new URLSearchParams(location.search).has("e2e"))window.__rr={S:()=>S,LS:()=>LS,pad:()=>pad,current:()=>current,startLesson,show,step:k=>{LS.k=k;runStep()},finish,finishCustom,startGame,teachWord,planLesson};
+  if(new URLSearchParams(location.search).has("e2e"))window.__rr={S:()=>S,LS:()=>LS,pad:()=>pad,current:()=>current,startLesson,show,step:k=>{LS.k=k;runStep()},finish,finishCustom,startGame,teachWord,planLesson,startStory};
 }
 
 /* ===================== WORLDS (free to switch; same lessons and progress everywhere) ===================== */

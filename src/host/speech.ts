@@ -49,10 +49,11 @@ export function speakOnce(text: string, rate: number, useClaude: boolean): Promi
   return new Promise(res => {
     let done = false; const fin = (): void => { if (!done) { done = true; res(); } };
     const r = Math.max(0.5, Math.min(1.5, rate));
-    setTimeout(fin, 900 + text.length * 110 / r);
+    // safety net if a voice never reports 'done'; Claude's voice streams, so it gets longer before we move on
+    setTimeout(fin, (useClaude && claude ? 4000 : 900) + text.length * (useClaude && claude ? 160 : 110) / r);
     if (useClaude && claude) { claude.speak(text, { rate: Math.max(0.7, Math.min(1.5, r)) }).then(fin, () => web()); return; }
     if (native) {
-      TextToSpeech.speak({ text, lang: 'en-US', rate: r, pitch: 1.1, volume: 1, category: 'playback' }).then(fin, () => { nativeBroken = true; fin(); });
+      TextToSpeech.speak({ text, lang: 'en-US', rate: r, pitch: 1.1, volume: 1, category: 'playback' }).then(() => { nativeBroken = false; fin(); }, () => { nativeBroken = true; fin(); });
       return;
     }
     web();
