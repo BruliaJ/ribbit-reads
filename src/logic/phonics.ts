@@ -82,3 +82,8 @@ export function capWrong(t: string, rnd: () => number = Math.random): string[] {
   out.delete(t);
   return [...out].sort(() => rnd() - 0.5).slice(0, 2);
 }
+
+/** How the voice says a letter's NAME. Device voices read "ay" as "aye" (it sounded like "I"), and a lone "a" as the
+    word "uh", so a letter's name is always given as the capital letter, and callers put a comma or full stop right
+    after it ("capital A.", "A, B, C."), which every voice reads as the letter. Digraphs say both letters: "S H". */
+export const letterName = (l: string): string => l.toUpperCase().split('').join(' ');
