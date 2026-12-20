@@ -222,3 +222,24 @@ test('after 5 lessons a story stop opens; reading it gives the story sticker', a
   await expect(page.locator('.pad[data-story="0"]')).not.toHaveClass(/lock/);
   expect(errors).toEqual([]);
 });
+
+test("everything Pip says in lessons and stories has a recording in Pip's voice", async ({ page }, info) => {
+  test.skip(info.project.name !== 'phone', 'what Pip says does not depend on screen size');
+  test.setTimeout(400_000);
+  const errors: string[] = [], outside: string[] = [];
+  await open(page, errors, outside);
+  await page.waitForFunction(() => (window as any).__rr.clipPlan('cat') !== null);
+  for (let n = 0; n < 30; n++) {
+    const len = await page.evaluate(n => { const rr = (window as any).__rr; rr.startLesson(n); return rr.LS().steps.length; }, n);
+    for (let k = 0; k < len; k++) { await page.evaluate(k => (window as any).__rr.step(k), k); await page.waitForTimeout(450); }
+  }
+  for (let i = 0; i < 6; i++) {
+    const len = await page.evaluate(i => { const rr = (window as any).__rr; rr.startStory(i); return rr.LS().steps.length; }, i);
+    for (let k = 0; k < len; k++) { await page.evaluate(k => (window as any).__rr.step(k), k); await page.waitForTimeout(300); }
+  }
+  const missing = await page.evaluate(() => { const rr = (window as any).__rr; return rr.spoken().filter((t: string) => rr.clipPlan(t) === null); });
+  const said = await page.evaluate(() => (window as any).__rr.spoken().length);
+  expect(said).toBeGreaterThan(100);
+  expect(missing).toEqual([]);
+  expect(errors).toEqual([]);
+});

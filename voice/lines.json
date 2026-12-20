@@ -1,0 +1,3065 @@
+[
+ {
+  "key": "ab",
+  "text": "ab",
+  "kind": "ending"
+ },
+ {
+  "key": "ag",
+  "text": "ag",
+  "kind": "ending"
+ },
+ {
+  "key": "ail",
+  "text": "ail",
+  "kind": "ending"
+ },
+ {
+  "key": "ain",
+  "text": "ain",
+  "kind": "ending"
+ },
+ {
+  "key": "ake",
+  "text": "ake",
+  "kind": "ending"
+ },
+ {
+  "key": "all",
+  "text": "all",
+  "kind": "ending"
+ },
+ {
+  "key": "an",
+  "text": "an",
+  "kind": "ending"
+ },
+ {
+  "key": "ark",
+  "text": "ark",
+  "kind": "ending"
+ },
+ {
+  "key": "ebb",
+  "text": "ebb",
+  "kind": "ending"
+ },
+ {
+  "key": "edd",
+  "text": "edd",
+  "kind": "ending"
+ },
+ {
+  "key": "ee",
+  "text": "ee",
+  "kind": "ending"
+ },
+ {
+  "key": "eese",
+  "text": "eese",
+  "kind": "ending"
+ },
+ {
+  "key": "ell",
+  "text": "ell",
+  "kind": "ending"
+ },
+ {
+  "key": "en",
+  "text": "en",
+  "kind": "ending"
+ },
+ {
+  "key": "ick",
+  "text": "ick",
+  "kind": "ending"
+ },
+ {
+  "key": "icks",
+  "text": "icks",
+  "kind": "ending"
+ },
+ {
+  "key": "idd",
+  "text": "idd",
+  "kind": "ending"
+ },
+ {
+  "key": "igg",
+  "text": "igg",
+  "kind": "ending"
+ },
+ {
+  "key": "ing",
+  "text": "ing",
+  "kind": "ending"
+ },
+ {
+  "key": "ip",
+  "text": "ip",
+  "kind": "ending"
+ },
+ {
+  "key": "ish",
+  "text": "ish",
+  "kind": "ending"
+ },
+ {
+  "key": "ite",
+  "text": "ite",
+  "kind": "ending"
+ },
+ {
+  "key": "oat",
+  "text": "oat",
+  "kind": "ending"
+ },
+ {
+  "key": "ock",
+  "text": "ock",
+  "kind": "ending"
+ },
+ {
+  "key": "ocks",
+  "text": "ocks",
+  "kind": "ending"
+ },
+ {
+  "key": "oe",
+  "text": "oe",
+  "kind": "ending"
+ },
+ {
+  "key": "ogg",
+  "text": "ogg",
+  "kind": "ending"
+ },
+ {
+  "key": "oon",
+  "text": "oon",
+  "kind": "ending"
+ },
+ {
+  "key": "op",
+  "text": "op",
+  "kind": "ending"
+ },
+ {
+  "key": "ork",
+  "text": "ork",
+  "kind": "ending"
+ },
+ {
+  "key": "orn",
+  "text": "orn",
+  "kind": "ending"
+ },
+ {
+  "key": "orse",
+  "text": "orse",
+  "kind": "ending"
+ },
+ {
+  "key": "ot",
+  "text": "ot",
+  "kind": "ending"
+ },
+ {
+  "key": "ouse",
+  "text": "ouse",
+  "kind": "ending"
+ },
+ {
+  "key": "snd:ar",
+  "text": "ar",
+  "kind": "ending"
+ },
+ {
+  "key": "snd:ow",
+  "text": "ow",
+  "kind": "ending"
+ },
+ {
+  "key": "uck",
+  "text": "uck",
+  "kind": "ending"
+ },
+ {
+  "key": "ugg",
+  "text": "ugg",
+  "kind": "ending"
+ },
+ {
+  "key": "um",
+  "text": "um",
+  "kind": "ending"
+ },
+ {
+  "key": "un",
+  "text": "un",
+  "kind": "ending"
+ },
+ {
+  "key": "up",
+  "text": "up",
+  "kind": "ending"
+ },
+ {
+  "key": "uss",
+  "text": "uss",
+  "kind": "ending"
+ },
+ {
+  "key": "ut",
+  "text": "ut",
+  "kind": "ending"
+ },
+ {
+  "key": "B",
+  "text": "B",
+  "kind": "letter"
+ },
+ {
+  "key": "C",
+  "text": "C",
+  "kind": "letter"
+ },
+ {
+  "key": "C H",
+  "text": "C H",
+  "kind": "letter"
+ },
+ {
+  "key": "C K",
+  "text": "C K",
+  "kind": "letter"
+ },
+ {
+  "key": "D",
+  "text": "D",
+  "kind": "letter"
+ },
+ {
+  "key": "E",
+  "text": "E",
+  "kind": "letter"
+ },
+ {
+  "key": "F",
+  "text": "F",
+  "kind": "letter"
+ },
+ {
+  "key": "G",
+  "text": "G",
+  "kind": "letter"
+ },
+ {
+  "key": "H",
+  "text": "H",
+  "kind": "letter"
+ },
+ {
+  "key": "J",
+  "text": "J",
+  "kind": "letter"
+ },
+ {
+  "key": "K",
+  "text": "K",
+  "kind": "letter"
+ },
+ {
+  "key": "L",
+  "text": "L",
+  "kind": "letter"
+ },
+ {
+  "key": "M",
+  "text": "M",
+  "kind": "letter"
+ },
+ {
+  "key": "N",
+  "text": "N",
+  "kind": "letter"
+ },
+ {
+  "key": "O",
+  "text": "O",
+  "kind": "letter"
+ },
+ {
+  "key": "P",
+  "text": "P",
+  "kind": "letter"
+ },
+ {
+  "key": "Q",
+  "text": "Q",
+  "kind": "letter"
+ },
+ {
+  "key": "R",
+  "text": "R",
+  "kind": "letter"
+ },
+ {
+  "key": "S",
+  "text": "S",
+  "kind": "letter"
+ },
+ {
+  "key": "S H",
+  "text": "S H",
+  "kind": "letter"
+ },
+ {
+  "key": "T",
+  "text": "T",
+  "kind": "letter"
+ },
+ {
+  "key": "T H",
+  "text": "T H",
+  "kind": "letter"
+ },
+ {
+  "key": "U",
+  "text": "U",
+  "kind": "letter"
+ },
+ {
+  "key": "V",
+  "text": "V",
+  "kind": "letter"
+ },
+ {
+  "key": "W",
+  "text": "W",
+  "kind": "letter"
+ },
+ {
+  "key": "X",
+  "text": "X",
+  "kind": "letter"
+ },
+ {
+  "key": "Y",
+  "text": "Y",
+  "kind": "letter"
+ },
+ {
+  "key": "Z",
+  "text": "Z",
+  "kind": "letter"
+ },
+ {
+  "key": "dino valley",
+  "text": "Dino Valley",
+  "kind": "name"
+ },
+ {
+  "key": "lily pond",
+  "text": "Lily Pond",
+  "kind": "name"
+ },
+ {
+  "key": "outer space",
+  "text": "Outer Space",
+  "kind": "name"
+ },
+ {
+  "key": "sweet hills",
+  "text": "Sweet Hills",
+  "kind": "name"
+ },
+ {
+  "key": "under the sea",
+  "text": "Under the Sea",
+  "kind": "name"
+ },
+ {
+  "key": "1",
+  "text": "1",
+  "kind": "number"
+ },
+ {
+  "key": "2",
+  "text": "2",
+  "kind": "number"
+ },
+ {
+  "key": "3",
+  "text": "3",
+  "kind": "number"
+ },
+ {
+  "key": "4",
+  "text": "4",
+  "kind": "number"
+ },
+ {
+  "key": "5",
+  "text": "5",
+  "kind": "number"
+ },
+ {
+  "key": "and a capital for the name",
+  "text": ", and a capital for the name.",
+  "kind": "phrase"
+ },
+ {
+  "key": "and little",
+  "text": ", and little",
+  "kind": "phrase"
+ },
+ {
+  "key": "blend these sounds",
+  "text": "Blend these sounds.",
+  "kind": "phrase"
+ },
+ {
+  "key": "build",
+  "text": "Build",
+  "kind": "phrase"
+ },
+ {
+  "key": "capital",
+  "text": "capital",
+  "kind": "phrase"
+ },
+ {
+  "key": "change",
+  "text": "Change",
+  "kind": "phrase"
+ },
+ {
+  "key": "do these rhyme",
+  "text": "Do these rhyme?",
+  "kind": "phrase"
+ },
+ {
+  "key": "ends",
+  "text": "ends",
+  "kind": "phrase"
+ },
+ {
+  "key": "ends with",
+  "text": "ends with",
+  "kind": "phrase"
+ },
+ {
+  "key": "find",
+  "text": ". Find",
+  "kind": "phrase"
+ },
+ {
+  "key": "find the big and little partners",
+  "text": "Find the big and little partners!",
+  "kind": "phrase"
+ },
+ {
+  "key": "find the word",
+  "text": "Find the word",
+  "kind": "phrase"
+ },
+ {
+  "key": "find words that rhyme with",
+  "text": "Find words that rhyme with",
+  "kind": "phrase"
+ },
+ {
+  "key": "first",
+  "text": "first",
+  "kind": "phrase"
+ },
+ {
+  "key": "has",
+  "text": "has",
+  "kind": "phrase"
+ },
+ {
+  "key": "has this sound in the middle",
+  "text": "has this sound in the middle:",
+  "kind": "phrase"
+ },
+ {
+  "key": "hi i'm pip",
+  "text": "Hi! I'm Pip.",
+  "kind": "phrase"
+ },
+ {
+  "key": "how many parts clap it out",
+  "text": ". How many parts? Clap it out!",
+  "kind": "phrase"
+ },
+ {
+  "key": "how many sounds do you hear",
+  "text": ". How many sounds do you hear?",
+  "kind": "phrase"
+ },
+ {
+  "key": "is",
+  "text": "is",
+  "kind": "phrase"
+ },
+ {
+  "key": "it says",
+  "text": "It says",
+  "kind": "phrase"
+ },
+ {
+  "key": "last",
+  "text": "last",
+  "kind": "phrase"
+ },
+ {
+  "key": "let's learn",
+  "text": "Let's learn",
+  "kind": "phrase"
+ },
+ {
+  "key": "like",
+  "text": "like",
+  "kind": "phrase"
+ },
+ {
+  "key": "little",
+  "text": "little",
+  "kind": "phrase"
+ },
+ {
+  "key": "new word rhymes with",
+  "text": "New word! Rhymes with",
+  "kind": "phrase"
+ },
+ {
+  "key": "next comes",
+  "text": "Next comes",
+  "kind": "phrase"
+ },
+ {
+  "key": "no",
+  "text": "no",
+  "kind": "phrase"
+ },
+ {
+  "key": "no rhyme",
+  "text": ". No rhyme.",
+  "kind": "phrase"
+ },
+ {
+  "key": "now add",
+  "text": "Now add",
+  "kind": "phrase"
+ },
+ {
+  "key": "now say it without",
+  "text": "Now say it without",
+  "kind": "phrase"
+ },
+ {
+  "key": "now write it on your own",
+  "text": "Now write it on your own.",
+  "kind": "phrase"
+ },
+ {
+  "key": "part",
+  "text": "part",
+  "kind": "phrase"
+ },
+ {
+  "key": "partners",
+  "text": ". Partners!",
+  "kind": "phrase"
+ },
+ {
+  "key": "parts",
+  "text": "parts",
+  "kind": "phrase"
+ },
+ {
+  "key": "pop the bubbles that rhyme with",
+  "text": "Pop the bubbles that rhyme with",
+  "kind": "phrase"
+ },
+ {
+  "key": "put it together",
+  "text": "Put it together.",
+  "kind": "phrase"
+ },
+ {
+  "key": "q",
+  "text": "q",
+  "kind": "phrase"
+ },
+ {
+  "key": "qu",
+  "text": "Qu",
+  "kind": "phrase"
+ },
+ {
+  "key": "read the word which picture is it",
+  "text": "Read the word. Which picture is it?",
+  "kind": "phrase"
+ },
+ {
+  "key": "say",
+  "text": "Say",
+  "kind": "phrase"
+ },
+ {
+  "key": "says",
+  "text": "says",
+  "kind": "phrase"
+ },
+ {
+  "key": "sounds",
+  "text": "sounds!",
+  "kind": "phrase"
+ },
+ {
+  "key": "spell",
+  "text": "Spell",
+  "kind": "phrase"
+ },
+ {
+  "key": "starts",
+  "text": "starts",
+  "kind": "phrase"
+ },
+ {
+  "key": "starts with",
+  "text": "starts with",
+  "kind": "phrase"
+ },
+ {
+  "key": "the letter",
+  "text": "The letter",
+  "kind": "phrase"
+ },
+ {
+  "key": "they end differently",
+  "text": ". They end differently.",
+  "kind": "phrase"
+ },
+ {
+  "key": "they rhyme",
+  "text": ". They rhyme!",
+  "kind": "phrase"
+ },
+ {
+  "key": "this is",
+  "text": "This is",
+  "kind": "phrase"
+ },
+ {
+  "key": "this is how fast I talk",
+  "text": "This is how fast I talk.",
+  "kind": "phrase"
+ },
+ {
+  "key": "this is the letter",
+  "text": "This is the letter",
+  "kind": "phrase"
+ },
+ {
+  "key": "to",
+  "text": "to",
+  "kind": "phrase"
+ },
+ {
+  "key": "to the start what's the new word",
+  "text": "to the start. What's the new word?",
+  "kind": "phrase"
+ },
+ {
+  "key": "turns into",
+  "text": "turns into",
+  "kind": "phrase"
+ },
+ {
+  "key": "two letters one sound",
+  "text": ". Two letters, one sound.",
+  "kind": "phrase"
+ },
+ {
+  "key": "watch me write",
+  "text": "Watch me write",
+  "kind": "phrase"
+ },
+ {
+  "key": "welcome to",
+  "text": "Welcome to",
+  "kind": "phrase"
+ },
+ {
+  "key": "what rhymes with",
+  "text": "What rhymes with",
+  "kind": "phrase"
+ },
+ {
+  "key": "what's left",
+  "text": "What's left?",
+  "kind": "phrase"
+ },
+ {
+  "key": "what's the new word",
+  "text": "What's the new word?",
+  "kind": "phrase"
+ },
+ {
+  "key": "what's the word",
+  "text": "What's the word?",
+  "kind": "phrase"
+ },
+ {
+  "key": "which letter says",
+  "text": "Which letter says",
+  "kind": "phrase"
+ },
+ {
+  "key": "which one",
+  "text": "Which one",
+  "kind": "phrase"
+ },
+ {
+  "key": "which one has capitals in the right places",
+  "text": "Which one has capitals in the right places?",
+  "kind": "phrase"
+ },
+ {
+  "key": "which one says",
+  "text": "Which one says",
+  "kind": "phrase"
+ },
+ {
+  "key": "without",
+  "text": "without",
+  "kind": "phrase"
+ },
+ {
+  "key": "yes",
+  "text": "yes",
+  "kind": "phrase"
+ },
+ {
+  "key": "yes A capital at the start",
+  "text": "Yes! A capital at the start",
+  "kind": "phrase"
+ },
+ {
+  "key": "yes that's",
+  "text": "Yes! That's",
+  "kind": "phrase"
+ },
+ {
+  "key": "yes you remembered the story",
+  "text": "Yes! You remembered the story.",
+  "kind": "phrase"
+ },
+ {
+  "key": "you built",
+  "text": "You built",
+  "kind": "phrase"
+ },
+ {
+  "key": "you kept trying and got there",
+  "text": "You kept trying and got there!",
+  "kind": "phrase"
+ },
+ {
+  "key": "you learned",
+  "text": "You learned",
+  "kind": "phrase"
+ },
+ {
+  "key": "you listened so carefully",
+  "text": "You listened so carefully!",
+  "kind": "phrase"
+ },
+ {
+  "key": "you read the whole story",
+  "text": "You read the whole story!",
+  "kind": "phrase"
+ },
+ {
+  "key": "you spelled",
+  "text": "You spelled",
+  "kind": "phrase"
+ },
+ {
+  "key": "you stuck with it to the end",
+  "text": "You stuck with it to the end!",
+  "kind": "phrase"
+ },
+ {
+  "key": "you wrote big",
+  "text": "You wrote big",
+  "kind": "phrase"
+ },
+ {
+  "key": "A bug is in the cup",
+  "text": "A bug is in the cup.",
+  "kind": "sentence"
+ },
+ {
+  "key": "ben fed the fish",
+  "text": "Ben fed the fish.",
+  "kind": "sentence"
+ },
+ {
+  "key": "dad got a red cap",
+  "text": "Dad got a red cap.",
+  "kind": "sentence"
+ },
+ {
+  "key": "kim can hop",
+  "text": "Kim can hop.",
+  "kind": "sentence"
+ },
+ {
+  "key": "max and pip ran",
+  "text": "Max and Pip ran.",
+  "kind": "sentence"
+ },
+ {
+  "key": "pip sat on a log",
+  "text": "Pip sat on a log.",
+  "kind": "sentence"
+ },
+ {
+  "key": "sam has a big dog",
+  "text": "Sam has a big dog.",
+  "kind": "sentence"
+ },
+ {
+  "key": "the cat is on the mat",
+  "text": "The cat is on the mat.",
+  "kind": "sentence"
+ },
+ {
+  "key": "snd:a",
+  "text": "aah",
+  "kind": "sound",
+  "ph": "a"
+ },
+ {
+  "key": "snd:A",
+  "text": "A.",
+  "kind": "sound",
+  "ph": "A"
+ },
+ {
+  "key": "snd:aw",
+  "text": "aw",
+  "kind": "sound",
+  "ph": "aw"
+ },
+ {
+  "key": "snd:b",
+  "text": "buh",
+  "kind": "sound",
+  "ph": "b"
+ },
+ {
+  "key": "snd:ch",
+  "text": "chuh",
+  "kind": "sound",
+  "ph": "ch"
+ },
+ {
+  "key": "snd:d",
+  "text": "duh",
+  "kind": "sound",
+  "ph": "d"
+ },
+ {
+  "key": "snd:e",
+  "text": "eh",
+  "kind": "sound",
+  "ph": "e"
+ },
+ {
+  "key": "snd:E",
+  "text": "E.",
+  "kind": "sound",
+  "ph": "E"
+ },
+ {
+  "key": "snd:f",
+  "text": "fff",
+  "kind": "sound",
+  "ph": "f"
+ },
+ {
+  "key": "snd:g",
+  "text": "guh",
+  "kind": "sound",
+  "ph": "g"
+ },
+ {
+  "key": "snd:h",
+  "text": "huh",
+  "kind": "sound",
+  "ph": "h"
+ },
+ {
+  "key": "snd:i",
+  "text": "ih",
+  "kind": "sound",
+  "ph": "i"
+ },
+ {
+  "key": "snd:I",
+  "text": "I.",
+  "kind": "sound",
+  "ph": "I"
+ },
+ {
+  "key": "snd:j",
+  "text": "juh",
+  "kind": "sound",
+  "ph": "j"
+ },
+ {
+  "key": "snd:k",
+  "text": "kuh",
+  "kind": "sound",
+  "ph": "k"
+ },
+ {
+  "key": "snd:ks",
+  "text": "kss",
+  "kind": "sound",
+  "ph": "ks"
+ },
+ {
+  "key": "snd:kw",
+  "text": "kwuh",
+  "kind": "sound",
+  "ph": "kw"
+ },
+ {
+  "key": "snd:l",
+  "text": "lll",
+  "kind": "sound",
+  "ph": "l"
+ },
+ {
+  "key": "snd:m",
+  "text": "mmm",
+  "kind": "sound",
+  "ph": "m"
+ },
+ {
+  "key": "snd:n",
+  "text": "nnn",
+  "kind": "sound",
+  "ph": "n"
+ },
+ {
+  "key": "snd:ng",
+  "text": "ng",
+  "kind": "sound",
+  "ph": "ng"
+ },
+ {
+  "key": "snd:o",
+  "text": "aw",
+  "kind": "sound",
+  "ph": "o"
+ },
+ {
+  "key": "snd:O",
+  "text": "O.",
+  "kind": "sound",
+  "ph": "O"
+ },
+ {
+  "key": "snd:oi",
+  "text": "oy",
+  "kind": "sound",
+  "ph": "oi"
+ },
+ {
+  "key": "snd:oo",
+  "text": "oo",
+  "kind": "sound",
+  "ph": "oo"
+ },
+ {
+  "key": "snd:or",
+  "text": "or",
+  "kind": "sound",
+  "ph": "or"
+ },
+ {
+  "key": "snd:p",
+  "text": "puh",
+  "kind": "sound",
+  "ph": "p"
+ },
+ {
+  "key": "snd:r",
+  "text": "rrr",
+  "kind": "sound",
+  "ph": "r"
+ },
+ {
+  "key": "snd:s",
+  "text": "sss",
+  "kind": "sound",
+  "ph": "s"
+ },
+ {
+  "key": "snd:sh",
+  "text": "shhh",
+  "kind": "sound",
+  "ph": "sh"
+ },
+ {
+  "key": "snd:t",
+  "text": "tuh",
+  "kind": "sound",
+  "ph": "t"
+ },
+ {
+  "key": "snd:th",
+  "text": "thhh",
+  "kind": "sound",
+  "ph": "th"
+ },
+ {
+  "key": "snd:u",
+  "text": "uh",
+  "kind": "sound",
+  "ph": "u"
+ },
+ {
+  "key": "snd:U",
+  "text": "U.",
+  "kind": "sound",
+  "ph": "U"
+ },
+ {
+  "key": "snd:v",
+  "text": "vvv",
+  "kind": "sound",
+  "ph": "v"
+ },
+ {
+  "key": "snd:w",
+  "text": "wuh",
+  "kind": "sound",
+  "ph": "w"
+ },
+ {
+  "key": "snd:y",
+  "text": "yuh",
+  "kind": "sound",
+  "ph": "y"
+ },
+ {
+  "key": "snd:z",
+  "text": "zzz",
+  "kind": "sound",
+  "ph": "z"
+ },
+ {
+  "key": "A big bug sat in a hut",
+  "text": "A big bug sat in a hut.",
+  "kind": "story"
+ },
+ {
+  "key": "A duck got a chip",
+  "text": "A duck got a chip.",
+  "kind": "story"
+ },
+ {
+  "key": "A fish sat on a rock",
+  "text": "A fish sat on a rock.",
+  "kind": "story"
+ },
+ {
+  "key": "A fox is in a box",
+  "text": "A fox is in a box.",
+  "kind": "story"
+ },
+ {
+  "key": "bam the box is flat",
+  "text": "Bam! The box is flat.",
+  "kind": "story"
+ },
+ {
+  "key": "bug in a hut",
+  "text": "Bug in a Hut",
+  "kind": "story"
+ },
+ {
+  "key": "dad got a pot",
+  "text": "Dad got a pot.",
+  "kind": "story"
+ },
+ {
+  "key": "fox in a box",
+  "text": "Fox in a Box",
+  "kind": "story"
+ },
+ {
+  "key": "mop mop mop pip did it",
+  "text": "Mop, mop, mop! Pip did it!",
+  "kind": "story"
+ },
+ {
+  "key": "pip and dad",
+  "text": "Pip and Dad",
+  "kind": "story"
+ },
+ {
+  "key": "pip and dad sat",
+  "text": "Pip and Dad sat.",
+  "kind": "story"
+ },
+ {
+  "key": "pip got a mop",
+  "text": "Pip got a mop.",
+  "kind": "story"
+ },
+ {
+  "key": "pip got a red cap",
+  "text": "Pip got a red cap.",
+  "kind": "story"
+ },
+ {
+  "key": "pip ran and got it",
+  "text": "Pip ran and got it.",
+  "kind": "story"
+ },
+ {
+  "key": "pip sat",
+  "text": "Pip Sat",
+  "kind": "story"
+ },
+ {
+  "key": "pip sat at a pit",
+  "text": "Pip sat at a pit.",
+  "kind": "story"
+ },
+ {
+  "key": "pip went to the fish shop",
+  "text": "Pip went to the fish shop.",
+  "kind": "story"
+ },
+ {
+  "key": "quick duck the fish can splash",
+  "text": "Quick, duck! The fish can splash!",
+  "kind": "story"
+ },
+ {
+  "key": "sit pip sit",
+  "text": "Sit, Pip, sit!",
+  "kind": "story"
+ },
+ {
+  "key": "tap tap tap",
+  "text": "Tap, tap, tap!",
+  "kind": "story"
+ },
+ {
+  "key": "the bug did a jig",
+  "text": "The bug did a jig!",
+  "kind": "story"
+ },
+ {
+  "key": "the bug fell in the mud ha",
+  "text": "The bug fell in the mud. Ha!",
+  "kind": "story"
+ },
+ {
+  "key": "the bug had a hat",
+  "text": "The bug had a hat.",
+  "kind": "story"
+ },
+ {
+  "key": "the cap is on top",
+  "text": "The cap is on top.",
+  "kind": "story"
+ },
+ {
+  "key": "the fish shop",
+  "text": "The Fish Shop",
+  "kind": "story"
+ },
+ {
+  "key": "the fox can zig and zag",
+  "text": "The fox can zig and zag!",
+  "kind": "story"
+ },
+ {
+  "key": "the red cap",
+  "text": "The Red Cap",
+  "kind": "story"
+ },
+ {
+  "key": "up up up the cap is up",
+  "text": "Up, up, up! The cap is up!",
+  "kind": "story"
+ },
+ {
+  "key": "what color is the cap",
+  "text": "What color is the cap?",
+  "kind": "story"
+ },
+ {
+  "key": "what did dad get",
+  "text": "What did Dad get?",
+  "kind": "story"
+ },
+ {
+  "key": "what did the bug have",
+  "text": "What did the bug have?",
+  "kind": "story"
+ },
+ {
+  "key": "what did the duck get",
+  "text": "What did the duck get?",
+  "kind": "story"
+ },
+ {
+  "key": "where did pip sit",
+  "text": "Where did Pip sit?",
+  "kind": "story"
+ },
+ {
+  "key": "where is the fox",
+  "text": "Where is the fox?",
+  "kind": "story"
+ },
+ {
+  "key": "yes the fox can fit",
+  "text": "Yes! The fox can fit.",
+  "kind": "story"
+ },
+ {
+  "key": "al",
+  "text": "al",
+  "kind": "syllable"
+ },
+ {
+  "key": "ap",
+  "text": "ap",
+  "kind": "syllable"
+ },
+ {
+  "key": "av",
+  "text": "av",
+  "kind": "syllable"
+ },
+ {
+  "key": "ba",
+  "text": "ba",
+  "kind": "syllable"
+ },
+ {
+  "key": "bot",
+  "text": "bot",
+  "kind": "syllable"
+ },
+ {
+  "key": "bow",
+  "text": "bow",
+  "kind": "syllable"
+ },
+ {
+  "key": "bra",
+  "text": "bra",
+  "kind": "syllable"
+ },
+ {
+  "key": "bur",
+  "text": "bur",
+  "kind": "syllable"
+ },
+ {
+  "key": "but",
+  "text": "but",
+  "kind": "syllable"
+ },
+ {
+  "key": "ca",
+  "text": "ca",
+  "kind": "syllable"
+ },
+ {
+  "key": "cook",
+  "text": "cook",
+  "kind": "syllable"
+ },
+ {
+  "key": "cop",
+  "text": "cop",
+  "kind": "syllable"
+ },
+ {
+  "key": "di",
+  "text": "di",
+  "kind": "syllable"
+ },
+ {
+  "key": "dy",
+  "text": "dy",
+  "kind": "syllable"
+ },
+ {
+  "key": "e",
+  "text": "e",
+  "kind": "syllable"
+ },
+ {
+  "key": "el",
+  "text": "el",
+  "kind": "syllable"
+ },
+ {
+  "key": "et",
+  "text": "et",
+  "kind": "syllable"
+ },
+ {
+  "key": "fly",
+  "text": "fly",
+  "kind": "syllable"
+ },
+ {
+  "key": "ga",
+  "text": "ga",
+  "kind": "syllable"
+ },
+ {
+  "key": "ger",
+  "text": "ger",
+  "kind": "syllable"
+ },
+ {
+  "key": "guin",
+  "text": "guin",
+  "kind": "syllable"
+ },
+ {
+  "key": "ham",
+  "text": "ham",
+  "kind": "syllable"
+ },
+ {
+  "key": "hel",
+  "text": "hel",
+  "kind": "syllable"
+ },
+ {
+  "key": "i",
+  "text": "i",
+  "kind": "syllable"
+ },
+ {
+  "key": "ie",
+  "text": "ie",
+  "kind": "syllable"
+ },
+ {
+  "key": "kan",
+  "text": "kan",
+  "kind": "syllable"
+ },
+ {
+  "key": "kin",
+  "text": "kin",
+  "kind": "syllable"
+ },
+ {
+  "key": "la",
+  "text": "la",
+  "kind": "syllable"
+ },
+ {
+  "key": "lar",
+  "text": "lar",
+  "kind": "syllable"
+ },
+ {
+  "key": "lem",
+  "text": "lem",
+  "kind": "syllable"
+ },
+ {
+  "key": "li",
+  "text": "li",
+  "kind": "syllable"
+ },
+ {
+  "key": "ma",
+  "text": "ma",
+  "kind": "syllable"
+ },
+ {
+  "key": "mel",
+  "text": "mel",
+  "kind": "syllable"
+ },
+ {
+  "key": "na",
+  "text": "na",
+  "kind": "syllable"
+ },
+ {
+  "key": "ni",
+  "text": "ni",
+  "kind": "syllable"
+ },
+ {
+  "key": "o",
+  "text": "o",
+  "kind": "syllable"
+ },
+ {
+  "key": "oc",
+  "text": "oc",
+  "kind": "syllable"
+ },
+ {
+  "key": "phant",
+  "text": "phant",
+  "kind": "syllable"
+ },
+ {
+  "key": "pil",
+  "text": "pil",
+  "kind": "syllable"
+ },
+ {
+  "key": "piz",
+  "text": "piz",
+  "kind": "syllable"
+ },
+ {
+  "key": "ple",
+  "text": "ple",
+  "kind": "syllable"
+ },
+ {
+  "key": "pump",
+  "text": "pump",
+  "kind": "syllable"
+ },
+ {
+  "key": "pus",
+  "text": "pus",
+  "kind": "syllable"
+ },
+ {
+  "key": "ro",
+  "text": "ro",
+  "kind": "syllable"
+ },
+ {
+  "key": "roo",
+  "text": "roo",
+  "kind": "syllable"
+ },
+ {
+  "key": "saur",
+  "text": "saur",
+  "kind": "syllable"
+ },
+ {
+  "key": "snd:er",
+  "text": "er",
+  "kind": "syllable"
+ },
+ {
+  "key": "ter",
+  "text": "ter",
+  "kind": "syllable"
+ },
+ {
+  "key": "ti",
+  "text": "ti",
+  "kind": "syllable"
+ },
+ {
+  "key": "tle",
+  "text": "tle",
+  "kind": "syllable"
+ },
+ {
+  "key": "tor",
+  "text": "tor",
+  "kind": "syllable"
+ },
+ {
+  "key": "tur",
+  "text": "tur",
+  "kind": "syllable"
+ },
+ {
+  "key": "u",
+  "text": "u",
+  "kind": "syllable"
+ },
+ {
+  "key": "wa",
+  "text": "wa",
+  "kind": "syllable"
+ },
+ {
+  "key": "za",
+  "text": "za",
+  "kind": "syllable"
+ },
+ {
+  "key": "ze",
+  "text": "ze",
+  "kind": "syllable"
+ },
+ {
+  "key": "a",
+  "text": "a",
+  "kind": "word"
+ },
+ {
+  "key": "A",
+  "text": "A",
+  "kind": "word"
+ },
+ {
+  "key": "add",
+  "text": "add",
+  "kind": "word"
+ },
+ {
+  "key": "alligator",
+  "text": "alligator",
+  "kind": "word"
+ },
+ {
+  "key": "and",
+  "text": "and",
+  "kind": "word"
+ },
+ {
+  "key": "ant",
+  "text": "ant",
+  "kind": "word"
+ },
+ {
+  "key": "apple",
+  "text": "apple",
+  "kind": "word"
+ },
+ {
+  "key": "at",
+  "text": "at",
+  "kind": "word"
+ },
+ {
+  "key": "avocado",
+  "text": "avocado",
+  "kind": "word"
+ },
+ {
+  "key": "back",
+  "text": "back",
+  "kind": "word"
+ },
+ {
+  "key": "bag",
+  "text": "bag",
+  "kind": "word"
+ },
+ {
+  "key": "ball",
+  "text": "ball",
+  "kind": "word"
+ },
+ {
+  "key": "bam",
+  "text": "Bam",
+  "kind": "word"
+ },
+ {
+  "key": "banana",
+  "text": "banana",
+  "kind": "word"
+ },
+ {
+  "key": "bat",
+  "text": "bat",
+  "kind": "word"
+ },
+ {
+  "key": "bath",
+  "text": "bath",
+  "kind": "word"
+ },
+ {
+  "key": "bear",
+  "text": "bear",
+  "kind": "word"
+ },
+ {
+  "key": "bed",
+  "text": "bed",
+  "kind": "word"
+ },
+ {
+  "key": "bee",
+  "text": "bee",
+  "kind": "word"
+ },
+ {
+  "key": "bell",
+  "text": "bell",
+  "kind": "word"
+ },
+ {
+  "key": "bib",
+  "text": "bib",
+  "kind": "word"
+ },
+ {
+  "key": "big",
+  "text": "big",
+  "kind": "word"
+ },
+ {
+  "key": "blend",
+  "text": "blend",
+  "kind": "word"
+ },
+ {
+  "key": "boat",
+  "text": "boat",
+  "kind": "word"
+ },
+ {
+  "key": "box",
+  "text": "box",
+  "kind": "word"
+ },
+ {
+  "key": "bubbles",
+  "text": "bubbles",
+  "kind": "word"
+ },
+ {
+  "key": "bug",
+  "text": "bug",
+  "kind": "word"
+ },
+ {
+  "key": "built",
+  "text": "built",
+  "kind": "word"
+ },
+ {
+  "key": "bun",
+  "text": "bun",
+  "kind": "word"
+ },
+ {
+  "key": "bus",
+  "text": "bus",
+  "kind": "word"
+ },
+ {
+  "key": "butterfly",
+  "text": "butterfly",
+  "kind": "word"
+ },
+ {
+  "key": "cake",
+  "text": "cake",
+  "kind": "word"
+ },
+ {
+  "key": "can",
+  "text": "can",
+  "kind": "word"
+ },
+ {
+  "key": "cap",
+  "text": "cap",
+  "kind": "word"
+ },
+ {
+  "key": "capitals",
+  "text": "capitals",
+  "kind": "word"
+ },
+ {
+  "key": "car",
+  "text": "car",
+  "kind": "word"
+ },
+ {
+  "key": "carefully",
+  "text": "carefully",
+  "kind": "word"
+ },
+ {
+  "key": "cat",
+  "text": "cat",
+  "kind": "word"
+ },
+ {
+  "key": "caterpillar",
+  "text": "caterpillar",
+  "kind": "word"
+ },
+ {
+  "key": "cheese",
+  "text": "cheese",
+  "kind": "word"
+ },
+ {
+  "key": "chick",
+  "text": "chick",
+  "kind": "word"
+ },
+ {
+  "key": "chin",
+  "text": "chin",
+  "kind": "word"
+ },
+ {
+  "key": "chip",
+  "text": "chip",
+  "kind": "word"
+ },
+ {
+  "key": "chop",
+  "text": "chop",
+  "kind": "word"
+ },
+ {
+  "key": "clap",
+  "text": "clap",
+  "kind": "word"
+ },
+ {
+  "key": "clip",
+  "text": "clip",
+  "kind": "word"
+ },
+ {
+  "key": "clock",
+  "text": "clock",
+  "kind": "word"
+ },
+ {
+  "key": "coat",
+  "text": "coat",
+  "kind": "word"
+ },
+ {
+  "key": "comes",
+  "text": "comes",
+  "kind": "word"
+ },
+ {
+  "key": "cookie",
+  "text": "cookie",
+  "kind": "word"
+ },
+ {
+  "key": "corn",
+  "text": "corn",
+  "kind": "word"
+ },
+ {
+  "key": "cot",
+  "text": "cot",
+  "kind": "word"
+ },
+ {
+  "key": "cow",
+  "text": "cow",
+  "kind": "word"
+ },
+ {
+  "key": "crab",
+  "text": "crab",
+  "kind": "word"
+ },
+ {
+  "key": "cup",
+  "text": "cup",
+  "kind": "word"
+ },
+ {
+  "key": "cupcake",
+  "text": "cupcake",
+  "kind": "word"
+ },
+ {
+  "key": "cut",
+  "text": "cut",
+  "kind": "word"
+ },
+ {
+  "key": "dad",
+  "text": "dad",
+  "kind": "word"
+ },
+ {
+  "key": "deck",
+  "text": "deck",
+  "kind": "word"
+ },
+ {
+  "key": "dice",
+  "text": "dice",
+  "kind": "word"
+ },
+ {
+  "key": "did",
+  "text": "did",
+  "kind": "word"
+ },
+ {
+  "key": "differently",
+  "text": "differently",
+  "kind": "word"
+ },
+ {
+  "key": "dig",
+  "text": "dig",
+  "kind": "word"
+ },
+ {
+  "key": "dinosaur",
+  "text": "dinosaur",
+  "kind": "word"
+ },
+ {
+  "key": "dip",
+  "text": "dip",
+  "kind": "word"
+ },
+ {
+  "key": "dish",
+  "text": "dish",
+  "kind": "word"
+ },
+ {
+  "key": "do",
+  "text": "do",
+  "kind": "word"
+ },
+ {
+  "key": "dog",
+  "text": "dog",
+  "kind": "word"
+ },
+ {
+  "key": "dot",
+  "text": "dot",
+  "kind": "word"
+ },
+ {
+  "key": "drum",
+  "text": "drum",
+  "kind": "word"
+ },
+ {
+  "key": "duck",
+  "text": "duck",
+  "kind": "word"
+ },
+ {
+  "key": "egg",
+  "text": "egg",
+  "kind": "word"
+ },
+ {
+  "key": "elephant",
+  "text": "elephant",
+  "kind": "word"
+ },
+ {
+  "key": "end",
+  "text": "end",
+  "kind": "word"
+ },
+ {
+  "key": "fan",
+  "text": "fan",
+  "kind": "word"
+ },
+ {
+  "key": "fast",
+  "text": "fast",
+  "kind": "word"
+ },
+ {
+  "key": "fell",
+  "text": "fell",
+  "kind": "word"
+ },
+ {
+  "key": "fig",
+  "text": "fig",
+  "kind": "word"
+ },
+ {
+  "key": "fin",
+  "text": "fin",
+  "kind": "word"
+ },
+ {
+  "key": "fish",
+  "text": "fish",
+  "kind": "word"
+ },
+ {
+  "key": "fit",
+  "text": "fit",
+  "kind": "word"
+ },
+ {
+  "key": "flag",
+  "text": "flag",
+  "kind": "word"
+ },
+ {
+  "key": "flat",
+  "text": "flat",
+  "kind": "word"
+ },
+ {
+  "key": "fog",
+  "text": "fog",
+  "kind": "word"
+ },
+ {
+  "key": "for",
+  "text": "for",
+  "kind": "word"
+ },
+ {
+  "key": "fork",
+  "text": "fork",
+  "kind": "word"
+ },
+ {
+  "key": "fox",
+  "text": "fox",
+  "kind": "word"
+ },
+ {
+  "key": "frog",
+  "text": "frog",
+  "kind": "word"
+ },
+ {
+  "key": "fun",
+  "text": "fun",
+  "kind": "word"
+ },
+ {
+  "key": "gap",
+  "text": "gap",
+  "kind": "word"
+ },
+ {
+  "key": "goat",
+  "text": "goat",
+  "kind": "word"
+ },
+ {
+  "key": "got",
+  "text": "got",
+  "kind": "word"
+ },
+ {
+  "key": "ha",
+  "text": "Ha",
+  "kind": "word"
+ },
+ {
+  "key": "had",
+  "text": "had",
+  "kind": "word"
+ },
+ {
+  "key": "hamburger",
+  "text": "hamburger",
+  "kind": "word"
+ },
+ {
+  "key": "hat",
+  "text": "hat",
+  "kind": "word"
+ },
+ {
+  "key": "hear",
+  "text": "hear",
+  "kind": "word"
+ },
+ {
+  "key": "helicopter",
+  "text": "helicopter",
+  "kind": "word"
+ },
+ {
+  "key": "hen",
+  "text": "hen",
+  "kind": "word"
+ },
+ {
+  "key": "hi",
+  "text": "hi",
+  "kind": "word"
+ },
+ {
+  "key": "hit",
+  "text": "hit",
+  "kind": "word"
+ },
+ {
+  "key": "horse",
+  "text": "horse",
+  "kind": "word"
+ },
+ {
+  "key": "hot",
+  "text": "hot",
+  "kind": "word"
+ },
+ {
+  "key": "house",
+  "text": "house",
+  "kind": "word"
+ },
+ {
+  "key": "how",
+  "text": "how",
+  "kind": "word"
+ },
+ {
+  "key": "hug",
+  "text": "hug",
+  "kind": "word"
+ },
+ {
+  "key": "hum",
+  "text": "hum",
+  "kind": "word"
+ },
+ {
+  "key": "hut",
+  "text": "hut",
+  "kind": "word"
+ },
+ {
+  "key": "I",
+  "text": "I",
+  "kind": "word"
+ },
+ {
+  "key": "i'm",
+  "text": "i'm",
+  "kind": "word"
+ },
+ {
+  "key": "ice",
+  "text": "ice",
+  "kind": "word"
+ },
+ {
+  "key": "igloo",
+  "text": "igloo",
+  "kind": "word"
+ },
+ {
+  "key": "in",
+  "text": "in",
+  "kind": "word"
+ },
+ {
+  "key": "into",
+  "text": "into",
+  "kind": "word"
+ },
+ {
+  "key": "it",
+  "text": "it",
+  "kind": "word"
+ },
+ {
+  "key": "jam",
+  "text": "jam",
+  "kind": "word"
+ },
+ {
+  "key": "jet",
+  "text": "jet",
+  "kind": "word"
+ },
+ {
+  "key": "jig",
+  "text": "jig",
+  "kind": "word"
+ },
+ {
+  "key": "jog",
+  "text": "jog",
+  "kind": "word"
+ },
+ {
+  "key": "jug",
+  "text": "jug",
+  "kind": "word"
+ },
+ {
+  "key": "kangaroo",
+  "text": "kangaroo",
+  "kind": "word"
+ },
+ {
+  "key": "kept",
+  "text": "kept",
+  "kind": "word"
+ },
+ {
+  "key": "kick",
+  "text": "kick",
+  "kind": "word"
+ },
+ {
+  "key": "kid",
+  "text": "kid",
+  "kind": "word"
+ },
+ {
+  "key": "king",
+  "text": "king",
+  "kind": "word"
+ },
+ {
+  "key": "kit",
+  "text": "kit",
+  "kind": "word"
+ },
+ {
+  "key": "kite",
+  "text": "kite",
+  "kind": "word"
+ },
+ {
+  "key": "ladybug",
+  "text": "ladybug",
+  "kind": "word"
+ },
+ {
+  "key": "lap",
+  "text": "lap",
+  "kind": "word"
+ },
+ {
+  "key": "learn",
+  "text": "learn",
+  "kind": "word"
+ },
+ {
+  "key": "learned",
+  "text": "learned",
+  "kind": "word"
+ },
+ {
+  "key": "left",
+  "text": "left",
+  "kind": "word"
+ },
+ {
+  "key": "leg",
+  "text": "leg",
+  "kind": "word"
+ },
+ {
+  "key": "lemon",
+  "text": "lemon",
+  "kind": "word"
+ },
+ {
+  "key": "let's",
+  "text": "let's",
+  "kind": "word"
+ },
+ {
+  "key": "letter",
+  "text": "letter",
+  "kind": "word"
+ },
+ {
+  "key": "letters",
+  "text": "letters",
+  "kind": "word"
+ },
+ {
+  "key": "lid",
+  "text": "lid",
+  "kind": "word"
+ },
+ {
+  "key": "lion",
+  "text": "lion",
+  "kind": "word"
+ },
+ {
+  "key": "lip",
+  "text": "lip",
+  "kind": "word"
+ },
+ {
+  "key": "listened",
+  "text": "listened",
+  "kind": "word"
+ },
+ {
+  "key": "lock",
+  "text": "lock",
+  "kind": "word"
+ },
+ {
+  "key": "log",
+  "text": "log",
+  "kind": "word"
+ },
+ {
+  "key": "mad",
+  "text": "mad",
+  "kind": "word"
+ },
+ {
+  "key": "man",
+  "text": "man",
+  "kind": "word"
+ },
+ {
+  "key": "many",
+  "text": "many",
+  "kind": "word"
+ },
+ {
+  "key": "map",
+  "text": "map",
+  "kind": "word"
+ },
+ {
+  "key": "mat",
+  "text": "mat",
+  "kind": "word"
+ },
+ {
+  "key": "math",
+  "text": "math",
+  "kind": "word"
+ },
+ {
+  "key": "me",
+  "text": "me",
+  "kind": "word"
+ },
+ {
+  "key": "men",
+  "text": "men",
+  "kind": "word"
+ },
+ {
+  "key": "mice",
+  "text": "mice",
+  "kind": "word"
+ },
+ {
+  "key": "middle",
+  "text": "middle",
+  "kind": "word"
+ },
+ {
+  "key": "moon",
+  "text": "moon",
+  "kind": "word"
+ },
+ {
+  "key": "mop",
+  "text": "mop",
+  "kind": "word"
+ },
+ {
+  "key": "moth",
+  "text": "moth",
+  "kind": "word"
+ },
+ {
+  "key": "mouse",
+  "text": "mouse",
+  "kind": "word"
+ },
+ {
+  "key": "much",
+  "text": "much",
+  "kind": "word"
+ },
+ {
+  "key": "mud",
+  "text": "mud",
+  "kind": "word"
+ },
+ {
+  "key": "mug",
+  "text": "mug",
+  "kind": "word"
+ },
+ {
+  "key": "nail",
+  "text": "nail",
+  "kind": "word"
+ },
+ {
+  "key": "name",
+  "text": "name",
+  "kind": "word"
+ },
+ {
+  "key": "nap",
+  "text": "nap",
+  "kind": "word"
+ },
+ {
+  "key": "neck",
+  "text": "neck",
+  "kind": "word"
+ },
+ {
+  "key": "net",
+  "text": "net",
+  "kind": "word"
+ },
+ {
+  "key": "new",
+  "text": "new",
+  "kind": "word"
+ },
+ {
+  "key": "next",
+  "text": "next",
+  "kind": "word"
+ },
+ {
+  "key": "not",
+  "text": "not",
+  "kind": "word"
+ },
+ {
+  "key": "now",
+  "text": "now",
+  "kind": "word"
+ },
+ {
+  "key": "nut",
+  "text": "nut",
+  "kind": "word"
+ },
+ {
+  "key": "octopus",
+  "text": "octopus",
+  "kind": "word"
+ },
+ {
+  "key": "on",
+  "text": "on",
+  "kind": "word"
+ },
+ {
+  "key": "one",
+  "text": "one",
+  "kind": "word"
+ },
+ {
+  "key": "out",
+  "text": "out",
+  "kind": "word"
+ },
+ {
+  "key": "owl",
+  "text": "owl",
+  "kind": "word"
+ },
+ {
+  "key": "own",
+  "text": "own",
+  "kind": "word"
+ },
+ {
+  "key": "ox",
+  "text": "ox",
+  "kind": "word"
+ },
+ {
+  "key": "pan",
+  "text": "pan",
+  "kind": "word"
+ },
+ {
+  "key": "pancake",
+  "text": "pancake",
+  "kind": "word"
+ },
+ {
+  "key": "pat",
+  "text": "pat",
+  "kind": "word"
+ },
+ {
+  "key": "path",
+  "text": "path",
+  "kind": "word"
+ },
+ {
+  "key": "peg",
+  "text": "peg",
+  "kind": "word"
+ },
+ {
+  "key": "pen",
+  "text": "pen",
+  "kind": "word"
+ },
+ {
+  "key": "penguin",
+  "text": "penguin",
+  "kind": "word"
+ },
+ {
+  "key": "pet",
+  "text": "pet",
+  "kind": "word"
+ },
+ {
+  "key": "pick",
+  "text": "pick",
+  "kind": "word"
+ },
+ {
+  "key": "picture",
+  "text": "picture",
+  "kind": "word"
+ },
+ {
+  "key": "pig",
+  "text": "pig",
+  "kind": "word"
+ },
+ {
+  "key": "pin",
+  "text": "pin",
+  "kind": "word"
+ },
+ {
+  "key": "pip",
+  "text": "pip",
+  "kind": "word"
+ },
+ {
+  "key": "pit",
+  "text": "pit",
+  "kind": "word"
+ },
+ {
+  "key": "pizza",
+  "text": "pizza",
+  "kind": "word"
+ },
+ {
+  "key": "places",
+  "text": "places",
+  "kind": "word"
+ },
+ {
+  "key": "pop",
+  "text": "pop",
+  "kind": "word"
+ },
+ {
+  "key": "popcorn",
+  "text": "popcorn",
+  "kind": "word"
+ },
+ {
+  "key": "pot",
+  "text": "pot",
+  "kind": "word"
+ },
+ {
+  "key": "pumpkin",
+  "text": "pumpkin",
+  "kind": "word"
+ },
+ {
+  "key": "put",
+  "text": "put",
+  "kind": "word"
+ },
+ {
+  "key": "queen",
+  "text": "queen",
+  "kind": "word"
+ },
+ {
+  "key": "quick",
+  "text": "Quick",
+  "kind": "word"
+ },
+ {
+  "key": "quit",
+  "text": "quit",
+  "kind": "word"
+ },
+ {
+  "key": "quiz",
+  "text": "quiz",
+  "kind": "word"
+ },
+ {
+  "key": "rabbit",
+  "text": "rabbit",
+  "kind": "word"
+ },
+ {
+  "key": "rag",
+  "text": "rag",
+  "kind": "word"
+ },
+ {
+  "key": "rain",
+  "text": "rain",
+  "kind": "word"
+ },
+ {
+  "key": "rainbow",
+  "text": "rainbow",
+  "kind": "word"
+ },
+ {
+  "key": "ran",
+  "text": "ran",
+  "kind": "word"
+ },
+ {
+  "key": "rat",
+  "text": "rat",
+  "kind": "word"
+ },
+ {
+  "key": "read",
+  "text": "read",
+  "kind": "word"
+ },
+ {
+  "key": "red",
+  "text": "red",
+  "kind": "word"
+ },
+ {
+  "key": "remembered",
+  "text": "remembered",
+  "kind": "word"
+ },
+ {
+  "key": "rhyme",
+  "text": "rhyme",
+  "kind": "word"
+ },
+ {
+  "key": "rhymes",
+  "text": "rhymes",
+  "kind": "word"
+ },
+ {
+  "key": "rice",
+  "text": "rice",
+  "kind": "word"
+ },
+ {
+  "key": "rich",
+  "text": "rich",
+  "kind": "word"
+ },
+ {
+  "key": "right",
+  "text": "right",
+  "kind": "word"
+ },
+ {
+  "key": "ring",
+  "text": "ring",
+  "kind": "word"
+ },
+ {
+  "key": "rip",
+  "text": "rip",
+  "kind": "word"
+ },
+ {
+  "key": "robot",
+  "text": "robot",
+  "kind": "word"
+ },
+ {
+  "key": "rock",
+  "text": "rock",
+  "kind": "word"
+ },
+ {
+  "key": "rocket",
+  "text": "rocket",
+  "kind": "word"
+ },
+ {
+  "key": "rod",
+  "text": "rod",
+  "kind": "word"
+ },
+ {
+  "key": "run",
+  "text": "run",
+  "kind": "word"
+ },
+ {
+  "key": "sad",
+  "text": "sad",
+  "kind": "word"
+ },
+ {
+  "key": "sap",
+  "text": "sap",
+  "kind": "word"
+ },
+ {
+  "key": "sat",
+  "text": "sat",
+  "kind": "word"
+ },
+ {
+  "key": "shark",
+  "text": "shark",
+  "kind": "word"
+ },
+ {
+  "key": "shed",
+  "text": "shed",
+  "kind": "word"
+ },
+ {
+  "key": "shell",
+  "text": "shell",
+  "kind": "word"
+ },
+ {
+  "key": "ship",
+  "text": "ship",
+  "kind": "word"
+ },
+ {
+  "key": "shoe",
+  "text": "shoe",
+  "kind": "word"
+ },
+ {
+  "key": "shop",
+  "text": "shop",
+  "kind": "word"
+ },
+ {
+  "key": "sip",
+  "text": "sip",
+  "kind": "word"
+ },
+ {
+  "key": "sit",
+  "text": "sit",
+  "kind": "word"
+ },
+ {
+  "key": "six",
+  "text": "six",
+  "kind": "word"
+ },
+ {
+  "key": "snail",
+  "text": "snail",
+  "kind": "word"
+ },
+ {
+  "key": "snake",
+  "text": "snake",
+  "kind": "word"
+ },
+ {
+  "key": "so",
+  "text": "so",
+  "kind": "word"
+ },
+ {
+  "key": "sock",
+  "text": "sock",
+  "kind": "word"
+ },
+ {
+  "key": "sound",
+  "text": "sound",
+  "kind": "word"
+ },
+ {
+  "key": "spelled",
+  "text": "spelled",
+  "kind": "word"
+ },
+ {
+  "key": "splash",
+  "text": "splash",
+  "kind": "word"
+ },
+ {
+  "key": "spoon",
+  "text": "spoon",
+  "kind": "word"
+ },
+ {
+  "key": "star",
+  "text": "star",
+  "kind": "word"
+ },
+ {
+  "key": "start",
+  "text": "start",
+  "kind": "word"
+ },
+ {
+  "key": "stop",
+  "text": "stop",
+  "kind": "word"
+ },
+ {
+  "key": "story",
+  "text": "story",
+  "kind": "word"
+ },
+ {
+  "key": "stuck",
+  "text": "stuck",
+  "kind": "word"
+ },
+ {
+  "key": "sun",
+  "text": "sun",
+  "kind": "word"
+ },
+ {
+  "key": "talk",
+  "text": "talk",
+  "kind": "word"
+ },
+ {
+  "key": "tan",
+  "text": "tan",
+  "kind": "word"
+ },
+ {
+  "key": "tap",
+  "text": "tap",
+  "kind": "word"
+ },
+ {
+  "key": "ten",
+  "text": "ten",
+  "kind": "word"
+ },
+ {
+  "key": "that",
+  "text": "that",
+  "kind": "word"
+ },
+ {
+  "key": "that's",
+  "text": "that's",
+  "kind": "word"
+ },
+ {
+  "key": "the",
+  "text": "the",
+  "kind": "word"
+ },
+ {
+  "key": "there",
+  "text": "there",
+  "kind": "word"
+ },
+ {
+  "key": "these",
+  "text": "these",
+  "kind": "word"
+ },
+ {
+  "key": "they",
+  "text": "they",
+  "kind": "word"
+ },
+ {
+  "key": "thin",
+  "text": "thin",
+  "kind": "word"
+ },
+ {
+  "key": "this",
+  "text": "this",
+  "kind": "word"
+ },
+ {
+  "key": "three",
+  "text": "three",
+  "kind": "word"
+ },
+ {
+  "key": "thumb",
+  "text": "thumb",
+  "kind": "word"
+ },
+ {
+  "key": "tiger",
+  "text": "tiger",
+  "kind": "word"
+ },
+ {
+  "key": "tin",
+  "text": "tin",
+  "kind": "word"
+ },
+ {
+  "key": "tip",
+  "text": "tip",
+  "kind": "word"
+ },
+ {
+  "key": "together",
+  "text": "together",
+  "kind": "word"
+ },
+ {
+  "key": "tomato",
+  "text": "tomato",
+  "kind": "word"
+ },
+ {
+  "key": "top",
+  "text": "top",
+  "kind": "word"
+ },
+ {
+  "key": "train",
+  "text": "train",
+  "kind": "word"
+ },
+ {
+  "key": "tree",
+  "text": "tree",
+  "kind": "word"
+ },
+ {
+  "key": "truck",
+  "text": "truck",
+  "kind": "word"
+ },
+ {
+  "key": "trying",
+  "text": "trying",
+  "kind": "word"
+ },
+ {
+  "key": "tug",
+  "text": "tug",
+  "kind": "word"
+ },
+ {
+  "key": "turns",
+  "text": "turns",
+  "kind": "word"
+ },
+ {
+  "key": "turtle",
+  "text": "turtle",
+  "kind": "word"
+ },
+ {
+  "key": "two",
+  "text": "two",
+  "kind": "word"
+ },
+ {
+  "key": "umbrella",
+  "text": "umbrella",
+  "kind": "word"
+ },
+ {
+  "key": "unicorn",
+  "text": "unicorn",
+  "kind": "word"
+ },
+ {
+  "key": "van",
+  "text": "van",
+  "kind": "word"
+ },
+ {
+  "key": "vet",
+  "text": "vet",
+  "kind": "word"
+ },
+ {
+  "key": "watch",
+  "text": "watch",
+  "kind": "word"
+ },
+ {
+  "key": "watermelon",
+  "text": "watermelon",
+  "kind": "word"
+ },
+ {
+  "key": "web",
+  "text": "web",
+  "kind": "word"
+ },
+ {
+  "key": "welcome",
+  "text": "welcome",
+  "kind": "word"
+ },
+ {
+  "key": "went",
+  "text": "went",
+  "kind": "word"
+ },
+ {
+  "key": "wet",
+  "text": "wet",
+  "kind": "word"
+ },
+ {
+  "key": "what",
+  "text": "what",
+  "kind": "word"
+ },
+ {
+  "key": "what's",
+  "text": "what's",
+  "kind": "word"
+ },
+ {
+  "key": "which",
+  "text": "which",
+  "kind": "word"
+ },
+ {
+  "key": "whole",
+  "text": "whole",
+  "kind": "word"
+ },
+ {
+  "key": "wig",
+  "text": "wig",
+  "kind": "word"
+ },
+ {
+  "key": "win",
+  "text": "win",
+  "kind": "word"
+ },
+ {
+  "key": "with",
+  "text": "with",
+  "kind": "word"
+ },
+ {
+  "key": "word",
+  "text": "word",
+  "kind": "word"
+ },
+ {
+  "key": "words",
+  "text": "words",
+  "kind": "word"
+ },
+ {
+  "key": "write",
+  "text": "write",
+  "kind": "word"
+ },
+ {
+  "key": "wrote",
+  "text": "wrote",
+  "kind": "word"
+ },
+ {
+  "key": "yak",
+  "text": "yak",
+  "kind": "word"
+ },
+ {
+  "key": "yo-yo",
+  "text": "yo-yo",
+  "kind": "word"
+ },
+ {
+  "key": "you",
+  "text": "you",
+  "kind": "word"
+ },
+ {
+  "key": "your",
+  "text": "your",
+  "kind": "word"
+ },
+ {
+  "key": "yum",
+  "text": "yum",
+  "kind": "word"
+ },
+ {
+  "key": "zag",
+  "text": "zag",
+  "kind": "word"
+ },
+ {
+  "key": "zap",
+  "text": "zap",
+  "kind": "word"
+ },
+ {
+  "key": "zebra",
+  "text": "zebra",
+  "kind": "word"
+ },
+ {
+  "key": "zig",
+  "text": "zig",
+  "kind": "word"
+ },
+ {
+  "key": "zip",
+  "text": "zip",
+  "kind": "word"
+ }
+]

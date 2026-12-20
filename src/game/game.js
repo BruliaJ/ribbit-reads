@@ -9,6 +9,7 @@ import { tolerance, lookPoints, advance, resumeAt, strokeDone, farOff, dist } fr
 import { parseAsk, cleanWord, capName } from '../logic/ask';
 import { fresh, parseSave, mergeSaves } from '../logic/state';
 import { speakOnce, stopSpeech, unlockSpeech, voiceStatus, setClaudeTTS, hasClaudeTTS } from '../host/speech';
+import { loadClips, plan as clipPlan } from '../host/clips';
 import { readRaw, writeRaw, backup, restoreFromApp, onOtherTabSave, eraseAll, needsRewrite } from '../host/storage';
 import { isApp, onAndroidBack } from '../host/app';
 import { ROSTER, palSVG } from './pals';
@@ -84,8 +85,10 @@ const sfx={good:()=>{tone(660,.12,"triangle");tone(990,.18,"triangle",.1,.1)},ba
   hop:()=>{tone(420,.08,"sine",.1);tone(640,.1,"sine",.08,.06)},coin:()=>{tone(1200,.08,"square",.04);tone(1600,.12,"square",.04,.07)},
   win:()=>[523,659,784,1046].forEach((f,i)=>tone(f,.25,"triangle",.1,i*.12)),ribbit:()=>{tone(180,.09,"sawtooth",.06);tone(150,.12,"sawtooth",.06,.11)}};
 let sayId=0;
+/* test runs record every line Pip says (scripts/voice-lines.mjs builds the recording list from it) */
+const SPOKEN=new URLSearchParams(location.search).has("e2e")?new Set():null;
 function stopSay(){sayId++;stopSpeech()}
-function speak1(text,rate=1){if(S.mute||!text)return sleep(200);return speakOnce(text,rate*(S.set.rate||1),S.set.voice==="claude")}
+function speak1(text,rate=1){if(SPOKEN)SPOKEN.add(String(text));if(S.mute||!text)return sleep(200);return speakOnce(text,rate*(S.set.rate||1),S.set.voice==="claude")}
 async function say(text,rate){stopSay();const id=sayId;await speak1(text,rate);return id===sayId}
 /* say a list of pieces one by one; on(i) lights each piece; resolves false if interrupted */
 async function sayParts(parts,{gap=420,rate=.85,on,lead=""}={}){stopSay();const id=sayId;if(lead){await speak1(lead,1);if(id!==sayId)return false;await sleep(150)}
@@ -368,7 +371,7 @@ function traceStep(card,text,label,word,quick){
   card.querySelector("#watch").onclick=()=>go("demo");card.querySelector("#redo").onclick=()=>go(phase==="demo"?"trace":phase);
   card.querySelector("#skip").onclick=()=>{LS.oops+=3;next()};
   requestAnimationFrame(()=>go("demo"));
-  if(text.length===1||text==="Qu")say(`Watch me write ${/[A-Z]/.test(text)?"capital ":"little "}${letterName(text==="Qu"?"q":text)}.`);else say(`Watch me write ${text}.`)}
+  if(text.length===1||text==="Qu")say(`Watch me write ${/[A-Z]/.test(text)?"capital ":"little "}${letterName(text==="Qu"?"q":text)}.`);else say(`Watch me write ${ORDER.includes(text)?letterName(text):text}.`)}
 
 /* ----- 10. stories ----- */
 STEPS.cover=(card,s)=>{const st=s.s;card.innerHTML=`<div class="mode">Story time</div><div class="scene">${st.e}🐸</div><h2 style="font-size:clamp(30px,7vw,44px);font-family:var(--f-read)">${esc(st.t)}</h2>
@@ -379,8 +382,10 @@ STEPS.page=(card,s)=>{const [text,art]=s.p;const words=text.split(" ");
    <div class="story-page">${words.map((w,i)=>{const bare=w.replace(/[^A-Za-z]/g,"");return `<button class="w ${HEART.has(bare)||HEART.has(bare.toLowerCase())?"heart":""}" data-i="${i}">${esc(w)}</button>`}).join("")}</div>
    <div class="row ctr"><button class="btn sky sm" id="rd">🔊 Read it to me</button><button class="btn big" id="go">Next page →</button></div>`;
   const ws=[...card.querySelectorAll(".w")];const lit=i=>ws.forEach((x,k)=>x.classList.toggle("lit",k===i));
-  ws.forEach(b=>b.onclick=()=>{lit(+b.dataset.i);sayThen(words[+b.dataset.i].replace(/[^A-Za-z']/g,""),()=>lit(-1))});
-  card.querySelector("#rd").onclick=()=>sayParts(words.map(w=>w.replace(/[^A-Za-z']/g,"")),{gap:60,rate:.95,on:lit});
+  /* a tapped word is said as a word: "A" at the start of a sentence is the word a, not the letter A */
+  const wordOnly=w=>{const t=w.replace(/[^A-Za-z']/g,"");return t.length===1&&t!=="I"?t.toLowerCase():t};
+  ws.forEach(b=>b.onclick=()=>{lit(+b.dataset.i);sayThen(wordOnly(words[+b.dataset.i]),()=>lit(-1))});
+  card.querySelector("#rd").onclick=()=>sayParts(words.map(wordOnly),{gap:60,rate:.95,on:lit});
   card.querySelector("#go").onclick=next};
 STEPS.storyQ=(card,s)=>{const [q,a,wrong]=s.s.q;const items=shuffle([{w:"answer",e:a,ok:1},...wrong.map(e=>({w:"other",e}))]);
   choice(card,{mode:"Story question",text:esc(q),items,nameThem:false,isRight:b=>b.ok,prompt:()=>sayThen(q),after:async()=>{S.got["T:"+s.s.t]=1;await sayThen("Yes! You remembered the story.")}})};
@@ -713,6 +718,8 @@ function renderVoiceNote(){const el=$("#voiceNote");if(!el)return;const none=voi
 /* ===================== BOOT ===================== */
 export async function boot(){
   await restoreFromApp();S=loadState();base=structuredClone(S);
+  /* Pip's recorded voice ships with the website and apps; the Claude version keeps the live voice */
+  if(!__ARTIFACT__)loadClips("voice/index.json");
   if(needsRewrite())save();
   document.querySelectorAll("header [data-go]").forEach(b=>b.onclick=()=>{stopSay();show(b.dataset.go)});
   $("#abcBtn").onclick=()=>show("abc");$("#worldsBtn").onclick=()=>show("worlds");$("#quit").onclick=()=>leaveLesson();
@@ -730,7 +737,7 @@ export async function boot(){
   show(start&&!["lesson","reward","game"].includes(start)?start:"map",{push:false});
   try{history.replaceState(null,"","#"+ROUTE[current])}catch(e){}
   setTimeout(renderVoiceNote,2800);
-  if(new URLSearchParams(location.search).has("e2e"))window.__rr={S:()=>S,LS:()=>LS,pad:()=>pad,current:()=>current,startLesson,show,step:k=>{LS.k=k;runStep()},finish,finishCustom,startGame,teachWord,planLesson,startStory};
+  if(new URLSearchParams(location.search).has("e2e"))window.__rr={S:()=>S,LS:()=>LS,pad:()=>pad,current:()=>current,startLesson,show,step:k=>{LS.k=k;runStep()},finish,finishCustom,startGame,teachWord,planLesson,startStory,spoken:()=>[...(SPOKEN||[])],clipPlan};
 }
 
 /* ===================== WORLDS (free to switch; same lessons and progress everywhere) ===================== */
