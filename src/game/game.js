@@ -3,7 +3,7 @@ import { SND, VOW, ORDER, LESSONS, KEYW, LSND, DEC_PIC, HEART, STORIES, CAPSENT 
 import { WORLDS_PLAY, WORLD_BY_ID } from '../content/worlds';
 import { glyph, layoutText } from '../content/glyphs';
 import { FROGS, HATS, PENS, PARTIES, CATS, GIFT_ORDER } from '../content/shop';
-import { letterName, sn, ONE, MULTI, pics, rimeOf, onsetOf, rimeText, RHY, chunks, chunkSnd, DEC, letterSet, decodableAt, ADDP, SUBP, ABC, confusers, capWrong } from '../logic/phonics';
+import { letterName, sn, ONE, MULTI, pics, rimeOf, onsetOf, rimeText, rimeSay, RHY, chunks, chunkSnd, DEC, letterSet, decodableAt, ADDP, SUBP, ABC, confusers, capWrong } from '../logic/phonics';
 import { planLesson, planStory, skillsFor } from '../logic/plan';
 import { tolerance, lookPoints, advance, resumeAt, strokeDone, farOff, dist } from '../logic/trace';
 import { parseAsk, cleanWord, capName } from '../logic/ask';
@@ -218,7 +218,7 @@ function padsHTML(n){return `<div class="padrow" aria-hidden="true">${Array.from
 function lightPads(card,i){card.querySelectorAll(".spad").forEach(p=>p.classList.toggle("lit",+p.dataset.p===i));if(i>=0)sfx.hop()}
 STEPS.onset=(card,s)=>{const a=fresh1(pics(ONE),b=>onsetOf(b).length>=1&&rimeText(b).length>=2&&"aeiou".includes(b.ph[onsetOf(b).length])&&/^[aeiou][^aeiouy]+$/.test(rimeText(b)));const on=onsetOf(a);
   const items=shuffle([a,...others(pics(ONE),2,x=>x.e===a.e||rimeOf(x)===rimeOf(a)&&x.ph[0]===a.ph[0])]);
-  const parts=[on.map(sn).join(" "),rimeText(a)];
+  const parts=[on.map(sn).join(" "),rimeSay(a)];
   choice(card,{mode:"Put it together",text:`Pip says the start, then the end. Glue them together! <b>${esc(on.map(p=>"/"+p+"/").join(""))} … ${esc(rimeText(a))}</b>`,items,isRight:b=>b===a,
     prompt:()=>sayParts(parts,{lead:"Put it together.",gap:500,on:i=>lightPads(card,i)}),
     after:async()=>{await sayThen(`${parts[0]}, ${parts[1]}. ${a.w}!`)}});

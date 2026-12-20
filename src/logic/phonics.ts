@@ -21,6 +21,10 @@ export const rimeOf = (b: OneWord): string => b.ph.slice(firstVowel(b.ph)).join(
 export const onsetOf = (b: OneWord): string[] => b.ph.slice(0, firstVowel(b.ph));
 /** the rime as letters, for the voice: "cat" -> "at" */
 export const rimeText = (b: Word): string => b.w.slice((b.w.match(/^[^aeiou]*/)?.[0] ?? '').length);
+/** Word endings a device voice misreads when said alone: "ix" is the Roman numeral nine, "ox"/"us"/"id" come out as
+    letters (O-X, U.S., I.D.). They are given to the voice respelled. A stopgap until recorded sounds (docs/HANDOFF.md). */
+const RIME_SAY: Record<string, string> = { ix: 'icks', ox: 'ocks', ax: 'acks', us: 'uss', id: 'idd', ed: 'edd', eb: 'ebb', eg: 'egg', ig: 'igg', og: 'ogg', ug: 'ugg' };
+export const rimeSay = (b: Word): string => { const r = rimeText(b); return RIME_SAY[r] ?? r; };
 /** words with at least one other picture word that rhymes */
 export const RHY: OneWord[] = pics(ONE).filter(b => ONE.some(x => x !== b && x.e && rimeOf(x) === rimeOf(b)));
 

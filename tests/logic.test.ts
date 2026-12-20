@@ -65,3 +65,14 @@ describe('how letter names are spoken', () => {
     expect(readFileSync('src/game/game.js', 'utf8')).not.toMatch(/"ay"/);
   });
 });
+
+describe('word endings said alone', () => {
+  it('are never read as a number or as letters (six said "nine")', async () => {
+    const { ONE, pics, rimeSay } = await import('../src/logic/phonics');
+    for (const b of pics(ONE)) {
+      const r = rimeSay(b);
+      expect(r, b.w).not.toMatch(/^(?=.)m{0,3}(cm|cd|d?c{0,3})(xc|xl|l?x{0,3})(ix|iv|v?i{0,3})$/i); // a real Roman numeral: ix, iv, xi, mix …
+      expect(['us', 'id', 'ox', 'ed', 'eb'], b.w).not.toContain(r); // read as letters or a name
+    }
+  });
+});

@@ -3,7 +3,7 @@ export type Phoneme = string;
 /* How the voice says each sound on its own. Stretchy sounds are held (mmm, sss); bouncy sounds get the shortest "uh".
    Long vowels say their letter name, so they are given as "A." (a voice reads "ay" as "aye"). */
 export const SND: Record<string, string> ={b:"buh",d:"duh",f:"fff",g:"guh",h:"huh",j:"juh",k:"kuh",l:"lll",m:"mmm",n:"nnn",p:"puh",r:"rrr",s:"sss",t:"tuh",v:"vvv",w:"wuh",y:"yuh",z:"zzz",
-  sh:"shhh",ch:"chuh",th:"thhh",ng:"ng",ks:"ks",kw:"kwuh",
+  sh:"shhh",ch:"chuh",th:"thhh",ng:"ng",ks:"kss",kw:"kwuh",
   a:"aah",e:"eh",i:"ih",o:"aw",u:"uh",A:"A.",E:"E.",I:"I.",O:"O.",U:"U.",oo:"oo",ow:"ow",oi:"oy",ar:"ar",or:"or",er:"er",aw:"aw"};
 export const VOW: ReadonlySet<string> = new Set(["a","e","i","o","u","A","E","I","O","U","oo","ow","oi","ar","or","er","aw"]);
 /* letter of the day, in a common kindergarten order (most useful sounds first), then 4 digraphs */
