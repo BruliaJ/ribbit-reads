@@ -3,12 +3,13 @@ import { SND, VOW, ORDER, LESSONS, KEYW, LSND, DEC_PIC, HEART, STORIES, CAPSENT 
 import { WORLDS_PLAY, WORLD_BY_ID } from '../content/worlds';
 import { glyph, layoutText } from '../content/glyphs';
 import { FROGS, HATS, PENS, PARTIES, CATS, GIFT_ORDER } from '../content/shop';
-import { sn, ONE, MULTI, pics, rimeOf, onsetOf, rimeText, RHY, chunks, chunkSnd, DEC, letterSet, decodableAt, ADDP, SUBP, ABC, confusers, capWrong } from '../logic/phonics';
+import { letterName, sn, ONE, MULTI, pics, rimeOf, onsetOf, rimeText, rimeSay, RHY, chunks, chunkSnd, DEC, letterSet, decodableAt, ADDP, SUBP, ABC, confusers, capWrong } from '../logic/phonics';
 import { planLesson, planStory, skillsFor } from '../logic/plan';
 import { tolerance, lookPoints, advance, resumeAt, strokeDone, farOff, dist } from '../logic/trace';
 import { parseAsk, cleanWord, capName } from '../logic/ask';
 import { fresh, parseSave, mergeSaves } from '../logic/state';
 import { speakOnce, stopSpeech, unlockSpeech, voiceStatus, setClaudeTTS, hasClaudeTTS } from '../host/speech';
+import { loadClips, plan as clipPlan } from '../host/clips';
 import { readRaw, writeRaw, backup, restoreFromApp, onOtherTabSave, eraseAll, needsRewrite } from '../host/storage';
 import { isApp, onAndroidBack } from '../host/app';
 import { ROSTER, palSVG } from './pals';
@@ -84,8 +85,10 @@ const sfx={good:()=>{tone(660,.12,"triangle");tone(990,.18,"triangle",.1,.1)},ba
   hop:()=>{tone(420,.08,"sine",.1);tone(640,.1,"sine",.08,.06)},coin:()=>{tone(1200,.08,"square",.04);tone(1600,.12,"square",.04,.07)},
   win:()=>[523,659,784,1046].forEach((f,i)=>tone(f,.25,"triangle",.1,i*.12)),ribbit:()=>{tone(180,.09,"sawtooth",.06);tone(150,.12,"sawtooth",.06,.11)}};
 let sayId=0;
+/* test runs record every line Pip says (scripts/voice-lines.mjs builds the recording list from it) */
+const SPOKEN=new URLSearchParams(location.search).has("e2e")?new Set():null;
 function stopSay(){sayId++;stopSpeech()}
-function speak1(text,rate=1){if(S.mute||!text)return sleep(200);return speakOnce(text,rate*(S.set.rate||1),S.set.voice==="claude")}
+function speak1(text,rate=1){if(SPOKEN)SPOKEN.add(String(text));if(S.mute||!text)return sleep(200);return speakOnce(text,rate*(S.set.rate||1),S.set.voice==="claude")}
 async function say(text,rate){stopSay();const id=sayId;await speak1(text,rate);return id===sayId}
 /* say a list of pieces one by one; on(i) lights each piece; resolves false if interrupted */
 async function sayParts(parts,{gap=420,rate=.85,on,lead=""}={}){stopSay();const id=sayId;if(lead){await speak1(lead,1);if(id!==sayId)return false;await sleep(150)}
@@ -218,7 +221,7 @@ function padsHTML(n){return `<div class="padrow" aria-hidden="true">${Array.from
 function lightPads(card,i){card.querySelectorAll(".spad").forEach(p=>p.classList.toggle("lit",+p.dataset.p===i));if(i>=0)sfx.hop()}
 STEPS.onset=(card,s)=>{const a=fresh1(pics(ONE),b=>onsetOf(b).length>=1&&rimeText(b).length>=2&&"aeiou".includes(b.ph[onsetOf(b).length])&&/^[aeiou][^aeiouy]+$/.test(rimeText(b)));const on=onsetOf(a);
   const items=shuffle([a,...others(pics(ONE),2,x=>x.e===a.e||rimeOf(x)===rimeOf(a)&&x.ph[0]===a.ph[0])]);
-  const parts=[on.map(sn).join(" "),rimeText(a)];
+  const parts=[on.map(sn).join(" "),rimeSay(a)];
   choice(card,{mode:"Put it together",text:`Pip says the start, then the end. Glue them together! <b>${esc(on.map(p=>"/"+p+"/").join(""))} … ${esc(rimeText(a))}</b>`,items,isRight:b=>b===a,
     prompt:()=>sayParts(parts,{lead:"Put it together.",gap:500,on:i=>lightPads(card,i)}),
     after:async()=>{await sayThen(`${parts[0]}, ${parts[1]}. ${a.w}!`)}});
@@ -278,32 +281,32 @@ STEPS.meet=(card,s)=>{const L=s.L,[kw,ke,tip]=KEYW[L];const snd=sn(LSND[L]);cons
    <div class="row ctr"><button class="btn sky" id="hs">🔊 Sound</button>${L.length===1?`<button class="btn alt" id="hn">🔤 Name</button>`:""}<button class="btn alt" id="hk">${ke} ${esc(kw)}</button></div>
    <button class="btn big" id="go">Got it →</button>`;
   card.querySelector("#hs").onclick=()=>sayThen(snd,250,snd);
-  if(L.length===1)card.querySelector("#hn").onclick=()=>say(L==="a"?"ay":L);
+  if(L.length===1)card.querySelector("#hn").onclick=()=>say(letterName(L)+".");
   card.querySelector("#hk").onclick=()=>sayThen(snd,200,kw);
   card.querySelector("#go").onclick=()=>next();
   S.got["L:"+L]=1;save();
-  setTimeout(()=>sayThen(L.length>1?`${L.split("").join(" ")}. Two letters, one sound.`:`This is the letter ${L==="a"?"ay":L}.`,200,"It says",snd,200,`like ${kw}.`),300)};
+  setTimeout(()=>sayThen(L.length>1?`${letterName(L)}. Two letters, one sound.`:`This is the letter ${letterName(L)}.`,200,"It says",snd,200,`like ${kw}.`),300)};
 STEPS.letterQuiz=(card,s)=>{const n=LS.n;const known=ORDER.slice(0,n+1);const target=Math.random()<.5?ORDER[n]:pick(known);
   const pool=known.filter(l=>LSND[l]!==LSND[target]);while(pool.length<2)pool.push(pick(["m","s","t","b"].filter(l=>l!==target&&!pool.includes(l))));
   const items=shuffle([target,...shuffle(pool).slice(0,2)]).map(l=>({w:l,l,say:sn(LSND[l])}));
   choice(card,{mode:"Letter sounds",text:`Which letter says <b>${esc(phl(LSND[target]))}</b>?`,items,nameThem:false,isRight:b=>b.l===target,optHTML:b=>`<span style="font-size:58px">${esc(b.l)}</span>`,
-    prompt:()=>sayThen("Which letter says",120,sn(LSND[target]),250,sn(LSND[target])),after:async()=>{await sayThen(`${target.length>1?target.split("").join(" "):target} says`,sn(LSND[target]),`like ${KEYW[target][0]}.`)}})};
+    prompt:()=>sayThen("Which letter says",120,sn(LSND[target]),250,sn(LSND[target])),after:async()=>{await sayThen(`The letter ${letterName(target)},`,"says",sn(LSND[target]),`like ${KEYW[target][0]}.`)}})};
 
 
 /* ----- big and little letters (read both cases) ----- */
-const lname2=l=>l==="a"?"ay":l;
+const lname2=letterName;
 STEPS.caseMatch=(card,s)=>{const n=LS.n;const known=ORDER.slice(0,n+1).filter(l=>l.length===1);let target=s.L||(Math.random()<.6&&ORDER[n].length===1?ORDER[n]:pick(known.length?known:ABC));
   const up=s.dir?s.dir==="up":Math.random()<.5;const shown=up?target.toUpperCase():target;const conv=x=>up?x:x.toUpperCase();
-  const pool=confusers(target,2);const items=shuffle([target,...pool]).map(l=>({w:conv(l),l,say:(up?"little ":"capital ")+lname2(l)}));
+  const pool=confusers(target,2);const items=shuffle([target,...pool]).map(l=>({w:conv(l),l,say:(up?"little ":"capital ")+lname2(l)+"."}));
   choice(card,{mode:"Big and little",text:`Every letter has a <b>big</b> (capital) and a <b>little</b> shape. Find the ${up?"little":"big"} partner of <b style="font-family:var(--f-read);font-size:26px">${esc(shown)}</b>.`,items,nameThem:false,isRight:b=>b.l===target,
     optHTML:b=>`<span style="font-size:60px">${esc(b.w)}</span>`,
     prompt:()=>sayThen(`This is ${up?"capital":"little"} ${lname2(target)}. Find ${up?"little":"capital"} ${lname2(target)}.`),
-    after:async()=>{await sayThen(`${target.toUpperCase()} and ${target}. Partners!`)}});
+    after:async()=>{await sayThen(`Capital ${lname2(target)}, and little ${lname2(target)}. Partners!`)}});
   card.querySelector(".bubble").insertAdjacentHTML("afterend",`<div class="big-letter" aria-hidden="true">${esc(shown)}</div>`)};
 STEPS.letterName=(card,s)=>{const n=LS.n;const known=ORDER.slice(0,n+1).filter(l=>l.length===1);const target=pick(known);const big=Math.random()<.5;
   const opts=shuffle([target,...confusers(target,3)]).map(l=>{const b=l===target?big:Math.random()<.5;return {l,big:b,w:b?l.toUpperCase():l}});
   choice(card,{mode:"Letter names",text:`Find <b>${big?"capital":"little"} ${esc(target)}</b>. Look carefully: some letters are tricky twins!`,items:opts,nameThem:false,isRight:b=>b.l===target&&b.big===big,
-    optHTML:b=>`<span style="font-size:56px">${esc(b.w)}</span>`,prompt:()=>sayThen(`Find ${big?"capital":"little"} ${lname2(target)}.`),after:async()=>{await sayThen(`${big?"Capital":"Little"} ${lname2(target)}!`)}})};
+    optHTML:b=>`<span style="font-size:56px">${esc(b.w)}</span>`,prompt:()=>sayThen(`Find ${big?"capital":"little"} ${lname2(target)}.`),after:async()=>{await sayThen(`${big?"Capital":"Little"} ${lname2(target)}.`)}})};
 /* ----- capitals in sentences ----- */
 STEPS.capFix=(card,s)=>{const sent=pick(CAPSENT);const items=shuffle([sent,...capWrong(sent)]).map(x=>({w:x}));
   choice(card,{mode:"Capital letters",text:`Which one is written the right way? A sentence starts with a capital. Names start with a capital too.`,items,nameThem:false,isRight:b=>b.w===sent,
@@ -368,7 +371,7 @@ function traceStep(card,text,label,word,quick){
   card.querySelector("#watch").onclick=()=>go("demo");card.querySelector("#redo").onclick=()=>go(phase==="demo"?"trace":phase);
   card.querySelector("#skip").onclick=()=>{LS.oops+=3;next()};
   requestAnimationFrame(()=>go("demo"));
-  if(text.length===1||text==="Qu")say(`Watch me write ${/[A-Z]/.test(text)?"capital ":"little "}${text.toLowerCase()==="a"?"ay":text.toLowerCase()}.`);else say(`Watch me write ${text}.`)}
+  if(text.length===1||text==="Qu")say(`Watch me write ${/[A-Z]/.test(text)?"capital ":"little "}${letterName(text==="Qu"?"q":text)}.`);else say(`Watch me write ${ORDER.includes(text)?letterName(text):text}.`)}
 
 /* ----- 10. stories ----- */
 STEPS.cover=(card,s)=>{const st=s.s;card.innerHTML=`<div class="mode">Story time</div><div class="scene">${st.e}🐸</div><h2 style="font-size:clamp(30px,7vw,44px);font-family:var(--f-read)">${esc(st.t)}</h2>
@@ -379,8 +382,10 @@ STEPS.page=(card,s)=>{const [text,art]=s.p;const words=text.split(" ");
    <div class="story-page">${words.map((w,i)=>{const bare=w.replace(/[^A-Za-z]/g,"");return `<button class="w ${HEART.has(bare)||HEART.has(bare.toLowerCase())?"heart":""}" data-i="${i}">${esc(w)}</button>`}).join("")}</div>
    <div class="row ctr"><button class="btn sky sm" id="rd">🔊 Read it to me</button><button class="btn big" id="go">Next page →</button></div>`;
   const ws=[...card.querySelectorAll(".w")];const lit=i=>ws.forEach((x,k)=>x.classList.toggle("lit",k===i));
-  ws.forEach(b=>b.onclick=()=>{lit(+b.dataset.i);sayThen(words[+b.dataset.i].replace(/[^A-Za-z']/g,""),()=>lit(-1))});
-  card.querySelector("#rd").onclick=()=>sayParts(words.map(w=>w.replace(/[^A-Za-z']/g,"")),{gap:60,rate:.95,on:lit});
+  /* a tapped word is said as a word: "A" at the start of a sentence is the word a, not the letter A */
+  const wordOnly=w=>{const t=w.replace(/[^A-Za-z']/g,"");return t.length===1&&t!=="I"?t.toLowerCase():t};
+  ws.forEach(b=>b.onclick=()=>{lit(+b.dataset.i);sayThen(wordOnly(words[+b.dataset.i]),()=>lit(-1))});
+  card.querySelector("#rd").onclick=()=>sayParts(words.map(wordOnly),{gap:60,rate:.95,on:lit});
   card.querySelector("#go").onclick=next};
 STEPS.storyQ=(card,s)=>{const [q,a,wrong]=s.s.q;const items=shuffle([{w:"answer",e:a,ok:1},...wrong.map(e=>({w:"other",e}))]);
   choice(card,{mode:"Story question",text:esc(q),items,nameThem:false,isRight:b=>b.ok,prompt:()=>sayThen(q),after:async()=>{S.got["T:"+s.s.t]=1;await sayThen("Yes! You remembered the story.")}})};
@@ -535,7 +540,7 @@ function gameFly(stage){stage.innerHTML=arenaHTML();const A=$("#arena"),hud=$("#
     const x0=fr.left-ar.left+fr.width/2,y0=fr.top-ar.top+fr.height*.55,x1=fl.left-ar.left+fl.width/2,y1=fl.top-ar.top+fl.height/2;
     const t=document.createElement("div");t.className="tongue";t.style.left=x0+"px";t.style.top=y0+"px";t.style.width=Math.hypot(x1-x0,y1-y0)+"px";t.style.transform=`rotate(${Math.atan2(y1-y0,x1-x0)}rad) scaleX(0)`;A.appendChild(t);
     t.animate([{transform:`rotate(${Math.atan2(y1-y0,x1-x0)}rad) scaleX(0)`},{transform:`rotate(${Math.atan2(y1-y0,x1-x0)}rad) scaleX(1)`},{transform:`rotate(${Math.atan2(y1-y0,x1-x0)}rad) scaleX(0)`}],{duration:380});
-    sfx.ribbit();GS.score++;mood(A.querySelector(".gfrog"),"happy");setTimeout(()=>{t.remove();f.el.remove()},380);say(`${target.length>1?target:target} says ${sn(LSND[target])}`);GS.timers.push(setTimeout(()=>GS&&newRound(),1300))}
+    sfx.ribbit();GS.score++;mood(A.querySelector(".gfrog"),"happy");setTimeout(()=>{t.remove();f.el.remove()},380);sayThen(`${letterName(target)},`,"says",sn(LSND[target]));GS.timers.push(setTimeout(()=>GS&&newRound(),1300))}
   function frame(now){if(!GS||GS.dead)return;const dt=Math.min(.05,(now-(last||now))/1000);last=now;flies.forEach(f=>{if(f.dead)return;f.ph+=dt*f.sp*2;f.el.style.transform=`translate(${f.cx+Math.sin(f.ph)*40}px,${f.cy+Math.cos(f.ph*1.3)*26}px)`});GS.raf=requestAnimationFrame(frame)}
   newRound();GS.raf=requestAnimationFrame(frame)}
 
@@ -558,7 +563,7 @@ function gameMatch(stage){const L=shuffle(taughtLetters().filter(l=>l!=="q")).sl
   const cards=shuffle(L.flatMap(l=>[{l,f:l.toUpperCase()},{l,f:l}]));let open=[],found=0,flips=0,busy=false;
   stage.innerHTML=`<div class="card"><div class="mode">Find the partners</div>${bubble("Flip two cards. Find a capital letter and its little partner!")}<div class="mgrid">${cards.map((c,i)=>`<button class="mcard" data-i="${i}" aria-label="card ${i+1}"><span>?</span></button>`).join("")}</div><div class="feedback" aria-live="polite"></div></div>`;
   const els=[...stage.querySelectorAll(".mcard")],fb=stage.querySelector(".feedback");say("Find the big and little partners!");
-  els.forEach(b=>b.onclick=async()=>{const i=+b.dataset.i,c=cards[i];if(busy||b.classList.contains("up")||!GS)return;b.classList.add("up");b.innerHTML=`<span>${esc(c.f)}</span>`;sfx.pop();say((/[A-Z]/.test(c.f)?"capital ":"little ")+lname2(c.l));open.push(i);
+  els.forEach(b=>b.onclick=async()=>{const i=+b.dataset.i,c=cards[i];if(busy||b.classList.contains("up")||!GS)return;b.classList.add("up");b.innerHTML=`<span>${esc(c.f)}</span>`;sfx.pop();say((/[A-Z]/.test(c.f)?"capital ":"little ")+lname2(c.l)+".");open.push(i);
     if(open.length<2)return;flips++;const [x,y]=open;open=[];
     if(cards[x].l===cards[y].l){found++;GS.score=Math.max(1,12-Math.max(0,flips-6));els[x].classList.add("got");els[y].classList.add("got");sfx.good();fb.textContent=`${cards[x].l.toUpperCase()} and ${cards[x].l}. Partners!`;fb.className="feedback good";
       if(found===6){GS.score=Math.max(4,15-Math.max(0,flips-6));await sleep(700);gameOver(stage,`You matched all 6 in ${flips} tries!`)}}
@@ -613,7 +618,7 @@ function teachWord(raw,isName){let w=cleanWord(raw).slice(0,16);if(!w)return;w=i
   /* names are practised but never kept: they may be a child's real name */
   if(!isName){if(!S.mine.includes(w))S.mine.unshift(w);S.mine=S.mine.slice(0,24);save()}
   startLesson(0,{custom:true,word:w,isName,steps:[{t:"cmeet",w},{t:"cbuild",w},{t:"trace",text:w,label:"Write it"},{t:"cread",w}],used:new Set()})}
-const lname1=c=>{c=c.toLowerCase();return c==="a"?"ay":c};
+const lname1=c=>letterName(c)+".";
 STEPS.cmeet=(card,s)=>{const w=s.w;const ls=[...w].filter(c=>c!==" ");
   card.innerHTML=`<div class="mode">${LS.isName?"Learn a name":"Learn a word"}</div>${bubble(`${LS.isName?"This name":"This word"} has <b>${ls.length} letters</b>. Listen to Pip spell it!`)}
    <div class="wordshow" id="ws">${[...w].map((c,i)=>`<span data-i="${i}">${c===" "?"&nbsp;":esc(c)}</span>`).join("")}</div>
@@ -646,7 +651,7 @@ function finishCustom(){killPad();if(LS.story!==undefined){const st=STORIES[LS.s
     sfx.win();celebrate();say("You read the whole story!");if(nx)$("#nx").onclick=()=>startLesson(LS.story*5+5);$("#mp").onclick=()=>show("map");return}
   if(LS.abc){const l=LS.letter;S.coins+=5;save();renderHUD();show("reward");
   $("#reward").innerHTML=`<div class="card reward"><h2>You wrote ${l.toUpperCase()} and ${l}!</h2><div class="big-letter">${l.toUpperCase()}<span>${l}</span></div><div class="coinsup">+5 coins</div><div class="stage-duo dance">${frogSVG()}${buddySVG()}</div><div class="row ctr"><button class="btn big" id="ag">🔤 Another letter</button><button class="btn alt" id="mp">🗺️ Pond</button></div></div>`;
-  sfx.win();celebrate();say(`You wrote big ${lname2(l)} and little ${lname2(l)}!`);$("#ag").onclick=()=>show("abc");$("#mp").onclick=()=>show("map");return}
+  sfx.win();celebrate();say(`You wrote big ${lname2(l)}, and little ${lname2(l)}.`);$("#ag").onclick=()=>show("abc");$("#mp").onclick=()=>show("map");return}
   const w=LS.word;S.coins+=10;if(!LS.isName)S.got["M:"+w]=1;save();renderHUD();show("reward");
   $("#reward").innerHTML=`<div class="card reward"><h2>${LS.isName?`You can write ${esc(w)}!`:`You learned ${esc(w)}!`}</h2><div class="wordshow">${esc(w)}</div><div class="coinsup">+10 coins</div>
    <div class="stage-duo dance">${frogSVG()}${buddySVG()}</div><div class="row ctr"><button class="btn big" id="ag">✨ Another word</button><button class="btn alt" id="mp">🗺️ Map</button></div></div>`;
@@ -713,6 +718,8 @@ function renderVoiceNote(){const el=$("#voiceNote");if(!el)return;const none=voi
 /* ===================== BOOT ===================== */
 export async function boot(){
   await restoreFromApp();S=loadState();base=structuredClone(S);
+  /* Pip's recorded voice ships with the website and apps; the Claude version keeps the live voice */
+  if(!__ARTIFACT__)loadClips("voice/index.json");
   if(needsRewrite())save();
   document.querySelectorAll("header [data-go]").forEach(b=>b.onclick=()=>{stopSay();show(b.dataset.go)});
   $("#abcBtn").onclick=()=>show("abc");$("#worldsBtn").onclick=()=>show("worlds");$("#quit").onclick=()=>leaveLesson();
@@ -730,7 +737,7 @@ export async function boot(){
   show(start&&!["lesson","reward","game"].includes(start)?start:"map",{push:false});
   try{history.replaceState(null,"","#"+ROUTE[current])}catch(e){}
   setTimeout(renderVoiceNote,2800);
-  if(new URLSearchParams(location.search).has("e2e"))window.__rr={S:()=>S,LS:()=>LS,pad:()=>pad,current:()=>current,startLesson,show,step:k=>{LS.k=k;runStep()},finish,finishCustom,startGame,teachWord,planLesson,startStory};
+  if(new URLSearchParams(location.search).has("e2e"))window.__rr={S:()=>S,LS:()=>LS,pad:()=>pad,current:()=>current,startLesson,show,step:k=>{LS.k=k;runStep()},finish,finishCustom,startGame,teachWord,planLesson,startStory,spoken:()=>[...(SPOKEN||[])],clipPlan};
 }
 
 /* ===================== WORLDS (free to switch; same lessons and progress everywhere) ===================== */

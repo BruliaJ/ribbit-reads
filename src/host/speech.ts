@@ -4,6 +4,7 @@
    a grown-up can add one. */
 import { Capacitor } from '@capacitor/core';
 import { TextToSpeech } from '@capacitor-community/text-to-speech';
+import { playClip, stopClip, hasClips } from './clips';
 
 export interface ClaudeTTS { speak(text: string, o?: { rate?: number }): Promise<void>; stop(): void }
 let claude: ClaudeTTS | null = null;
@@ -28,7 +29,7 @@ if (hasSynth && !native) { pickVoice(); speechSynthesis.addEventListener?.('voic
 
 /** 'ok', 'none' (a grown-up needs to add a voice) or 'unknown' (still loading) */
 export function voiceStatus(): 'ok' | 'none' | 'unknown' {
-  if (claude) return 'ok';
+  if (claude || hasClips()) return 'ok';
   if (native) return nativeBroken ? 'none' : 'ok';
   if (voice) return 'ok';
   return checked || !hasSynth ? 'none' : 'unknown';
@@ -40,12 +41,17 @@ export function unlockSpeech(): void {
   try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch { /* none */ }
 }
 export function stopSpeech(): void {
+  stopClip();
   try { if (hasSynth && !native) speechSynthesis.cancel(); } catch { /* none */ }
   if (native) TextToSpeech.stop().catch(() => undefined);
   try { claude?.stop(); } catch { /* none */ }
 }
-/** Speak one piece; resolves when done (or after a safety timeout). */
-export function speakOnce(text: string, rate: number, useClaude: boolean): Promise<void> {
+/** Speak one piece: Pip's recorded voice when this line was recorded, otherwise the device (or Claude's) voice. */
+export async function speakOnce(text: string, rate: number, useClaude: boolean): Promise<void> {
+  if (!useClaude && await playClip(text, rate)) return;
+  return speakLive(text, rate, useClaude);
+}
+function speakLive(text: string, rate: number, useClaude: boolean): Promise<void> {
   return new Promise(res => {
     let done = false; const fin = (): void => { if (!done) { done = true; res(); } };
     const r = Math.max(0.5, Math.min(1.5, rate));

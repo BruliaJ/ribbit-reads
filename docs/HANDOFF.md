@@ -50,12 +50,17 @@ Tracing can cost at most one star. Long words and names are written in parts tha
   Voice questions work only inside Claude (Claude dictation; the page only receives words). The code for it is
   compiled out of the website and app builds (`__ARTIFACT__` in vite.config.ts), not just switched off. Browser speech
   recognition is never used (Chrome sends audio to Google).
-- **Speech out**: the device's own on-device voices only (online voices are skipped). If none exists, the pond shows
+- **Speech out**: Pip's recorded voice (clips inside the game); otherwise the device's own on-device voices only (online voices are skipped). If none exists, the pond shows
   how a grown-up can add one. Inside Claude a grown-up can choose Claude's voice.
 - Nothing leaves the device: no analytics, ads, accounts; fonts are bundled on the website and in the apps (the
   Claude artifact loads them from Google Fonts because artifacts can't bundle files the same way).
 - Progress: localStorage `ribbitreads.v1` (older `soundhop.v1` is read once). A save that can't be read is copied
   to `ribbitreads.backup` first. Two open tabs merge (progress only grows). Apps keep a second copy in Preferences.
+
+## Voice
+Pip speaks with recorded clips in the Heart voice (free open-source model, Apache-2.0), shipped in the website and
+apps: see **docs/voice.md**. Lines never recorded (names typed in Words) use the device voice; the Claude artifact
+keeps the live voice. Julia: "let's go with this for now, we should find something better later" (Dec 20, 2026).
 
 ## Content
 All words, stories, mouth tips and sound spellings are written for this game (`src/content/data.ts`). Not affiliated
@@ -88,9 +93,8 @@ Android build).
   after a hiccup; Claude voice isn't cut off).
 
 ## Open items
-- **Recorded sounds (decision for Julia):** device voices say single sounds approximately, and short a (/a/ in
-  apple) and short o (/o/ in octopus) can come out alike ("ah"). Best long-term: ship ~44 recorded sound clips
-  (a person or a licensed voice, recorded once) and use the device voice only for words and sentences.
+- **A better voice later:** Heart is the voice for now. Single sounds are its weakest part (Julia heard s as z);
+  best upgrade: 44 sounds recorded by a person, dropped in over the clips (docs/voice.md).
 - Julia and kids play-test: lesson length (13–18 steps; pausing helps), whether device voices say single sounds
   well enough on her iPad; consider recorded sound clips later (like Panda Hanzi's open item).
 - Store prep in docs/app.md (appId, strict parental gate, privacy policy, real-device tests).
